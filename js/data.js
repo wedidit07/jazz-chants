@@ -3316,6 +3316,614 @@ window.JAZZ_DATA = {
           }
         ]
       }
+    },
+    {
+      "id": "ive-got-a-friend-named-fia",
+      "kind": "SONG",
+      "badge": "SONG 19",
+      "title": "I've Got a Friend Named Fia",
+      "topic": "철자와 발음 · spell / pronounce",
+      "page": "Book 1 · p.72–75",
+      "accent": "#B45309",
+      "audio": "assets/audio/ive-got-a-friend-named-fia.mp3",
+      "look": "assets/img/look-ive-got-a-friend-named-fia.webp",
+      "lookAlt": "I've Got a Friend Named Fia 활동지: 기차·연·가위·신발·당근·키 등 그림과 스펠링 문제, 통 위에 앉은 고양이 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-friend-named-fia-1.webp"
+          ],
+          "label": "Fia"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-friend-named-fia-2.webp"
+          ],
+          "label": "F - I - A"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-friend-named-fia-3.webp"
+          ],
+          "label": "How do you spell it?"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I've got a friend named Fia, F I A."
+        },
+        {
+          "text": "I've got a friend named Fia, F I A."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "F I A."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "F I A."
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Fia."
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Fia.",
+          "gapAfter": true
+        },
+        {
+          "text": "I've got a friend named Bobby,"
+        },
+        {
+          "text": "B O B B Y."
+        },
+        {
+          "text": "I've got a friend named Bobby,"
+        },
+        {
+          "text": "B O B B Y."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "B O B."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "B O B."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "B O B, B O B B Y.",
+          "gapAfter": true
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Bobby."
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Bobby.",
+          "gapAfter": true
+        },
+        {
+          "text": "I've got a friend named Annie, A N N I E."
+        },
+        {
+          "text": "I've got a friend named Annie, A N N I E."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "A N N."
+        },
+        {
+          "text": "How do you spell it?"
+        },
+        {
+          "text": "A N N."
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Annie."
+        },
+        {
+          "text": "How do you pronounce it?"
+        },
+        {
+          "text": "Annie."
+        },
+        {
+          "text": "How do you spell it?",
+          "gapAfter": true
+        },
+        {
+          "text": "A N N,"
+        },
+        {
+          "text": "A N N, I've got a friend named Annie."
+        },
+        {
+          "text": "A N N, I've got a friend named Annie."
+        },
+        {
+          "text": "A N N I E."
+        }
+      ],
+      "sentences": [
+        "I've got a friend named Fia.",
+        "How do you spell it?",
+        "How do you pronounce it?"
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_ive_got_a_friend_named_fia_1.mp3",
+        "assets/audio/sent_ive_got_a_friend_named_fia_2.mp3",
+        "assets/audio/sent_ive_got_a_friend_named_fia_3.mp3"
+      ],
+      "grammar": {
+        "title": "spell / pronounce",
+        "lines": [
+          "spell = 철자를 하나씩 말하기 (F-I-A)",
+          "pronounce = 소리 내어 읽기 (Fia)",
+          "I've got a friend named ~ = ~라는 친구가 있어"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "spell-quiz",
+            "title": "Fia, Bobby, Annie 스펠링",
+            "hint": "알맞은 철자와 표현을 골라 보세요.",
+            "questions": [
+              {
+                "q": "How do you spell Fia?",
+                "opts": [
+                  "F-I-A",
+                  "F-Y-A",
+                  "F-E-A"
+                ],
+                "answer": "F-I-A"
+              },
+              {
+                "q": "How do you spell Bobby?",
+                "opts": [
+                  "B-O-B-Y",
+                  "B-O-B-B-Y",
+                  "B-O-B-I-E"
+                ],
+                "answer": "B-O-B-B-Y"
+              },
+              {
+                "q": "How do you spell Annie?",
+                "opts": [
+                  "A-N-I-E",
+                  "A-N-N-I-E",
+                  "A-N-Y"
+                ],
+                "answer": "A-N-N-I-E"
+              },
+              {
+                "q": "'철자를 하나씩 말해 봐' 를 영어로?",
+                "opts": [
+                  "How do you spell it?",
+                  "How do you pronounce it?"
+                ],
+                "answer": "How do you spell it?"
+              },
+              {
+                "q": "'어떻게 읽어?' 를 영어로?",
+                "opts": [
+                  "How do you spell it?",
+                  "How do you pronounce it?"
+                ],
+                "answer": "How do you pronounce it?"
+              }
+            ]
+          },
+          {
+            "kind": "fill",
+            "id": "friend-fill",
+            "title": "Let me introduce my friend!",
+            "hint": "빈칸을 누르고 알맞은 말을 골라 문장을 완성해요.",
+            "items": [
+              {
+                "before": "I've got a friend named ",
+                "after": ".",
+                "answer": "Fia",
+                "bank": [
+                  "Fia",
+                  "Bobby",
+                  "Annie"
+                ]
+              },
+              {
+                "before": "How do you spell it? ",
+                "after": ".",
+                "answer": "F-I-A",
+                "bank": [
+                  "F-I-A",
+                  "B-O-B-B-Y",
+                  "A-N-N-I-E"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "내 친구 소개하기 · 따라 쓰기",
+            "hint": "문장을 골라 따라 쓰고 내 친구도 그려 보세요.",
+            "words": [
+              "I've got a friend named Fia.",
+              "How do you spell it?",
+              "How do you pronounce it?"
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mama-mama-my-socks-dont-match",
+      "kind": "CHANT",
+      "badge": "CHANT 20",
+      "title": "Mama! Mama! My Socks Don't Match!",
+      "topic": "짝이 안 맞아 · one ~ the other / bigger than",
+      "page": "Book 1 · p.76–79",
+      "accent": "#9D174D",
+      "audio": "assets/audio/mama-mama-my-socks-dont-match.mp3",
+      "look": "assets/img/look-mama-mama-my-socks-dont-match.webp",
+      "lookAlt": "Mama! Mama! My Socks Don't Match! 활동지: 빨랫줄에 널린 여러 무늬의 양말 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-mama-mama-my-socks-dont-match-1.webp"
+          ],
+          "label": "My socks don't match!"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-mama-mama-my-socks-dont-match-2.webp"
+          ],
+          "label": "my shoes"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-mama-mama-my-socks-dont-match-3.webp"
+          ],
+          "label": "my feet"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "Mama! Mama! My socks don't match!"
+        },
+        {
+          "text": "One is red and one is blue."
+        },
+        {
+          "text": "One is bigger than the other!"
+        },
+        {
+          "text": "Oh, no!",
+          "echo": true
+        },
+        {
+          "text": "Mama! Mama! My socks don't match!"
+        },
+        {
+          "text": "One is bigger than the other!"
+        },
+        {
+          "text": "Oh, no!",
+          "echo": true
+        },
+        {
+          "text": "Mama! Mama! My shoes don't match!"
+        },
+        {
+          "text": "One is black and one is brown."
+        },
+        {
+          "text": "One is bigger than the other!"
+        },
+        {
+          "text": "Oh, no!",
+          "echo": true
+        },
+        {
+          "text": "Mama! Mama! My feet don't match!"
+        },
+        {
+          "text": "One is bigger than the other!"
+        },
+        {
+          "text": "Oh, no!",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "My socks don't match!",
+        "One is red and one is blue.",
+        "One is bigger than the other."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_mama_mama_my_socks_dont_match_1.mp3",
+        "assets/audio/sent_mama_mama_my_socks_dont_match_2.mp3",
+        "assets/audio/sent_mama_mama_my_socks_dont_match_3.mp3"
+      ],
+      "grammar": {
+        "title": "one ~ the other · big → bigger",
+        "lines": [
+          "one ~ the other = 하나는 ~, 다른 하나는",
+          "big → bigger (더 큰)",
+          "don't match = 짝이 안 맞아"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "match-quiz",
+            "title": "색깔과 크기 고르기",
+            "hint": "가사를 떠올리며 알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "My socks don't match! One is red and one is ___.",
+                "opts": [
+                  "blue",
+                  "red",
+                  "green"
+                ],
+                "answer": "blue"
+              },
+              {
+                "q": "My shoes don't match! One is black and one is ___.",
+                "opts": [
+                  "brown",
+                  "black",
+                  "white"
+                ],
+                "answer": "brown"
+              },
+              {
+                "q": "big → ? (더 큰)",
+                "opts": [
+                  "bigger",
+                  "biger",
+                  "biggest"
+                ],
+                "answer": "bigger"
+              },
+              {
+                "q": "don't match = ?",
+                "opts": [
+                  "짝이 안 맞아",
+                  "짝이 맞아"
+                ],
+                "answer": "짝이 안 맞아"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "Mama! Mama! My socks don't match!",
+              "One is red and one is blue.",
+              "One is bigger than the other!",
+              "Oh, no!"
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Speed Drawing! 30초 안에 그려요",
+            "hint": "양말·신발·발을 골라 30초 안에 그려 보세요.",
+            "words": [
+              "socks",
+              "shoes",
+              "feet"
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-horse-march",
+      "kind": "SONG",
+      "badge": "SONG 21",
+      "title": "The Horse March",
+      "topic": "갖고 싶어 · I wish I had a ~",
+      "page": "Book 1 · p.80–83",
+      "accent": "#1D4ED8",
+      "audio": "assets/audio/the-horse-march.mp3",
+      "look": "assets/img/look-the-horse-march.webp",
+      "lookAlt": "The Horse March 활동지: 꽃 장식 창가에 서 있는 갈색 말 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-the-horse-march-1.webp"
+          ],
+          "label": "I wish I had a horse."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-the-horse-march-2.webp",
+            "assets/img/chip-the-horse-march-3.webp"
+          ],
+          "label": "by my window"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-the-horse-march-4.webp"
+          ],
+          "label": "March!"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I wish I had a horse,"
+        },
+        {
+          "text": "I wish I had a horse of my own."
+        },
+        {
+          "text": "And if I had a horse of my own,"
+        },
+        {
+          "text": "that horse would never be lonely,",
+          "gapAfter": true
+        },
+        {
+          "text": "If I had a horse of my own,"
+        },
+        {
+          "text": "he would stay every day"
+        },
+        {
+          "text": "by my window,",
+          "gapAfter": true
+        },
+        {
+          "text": "If I had a horse of my own,"
+        },
+        {
+          "text": "he would never be alone,",
+          "gapAfter": true
+        },
+        {
+          "text": "If I had a horse of my own,"
+        },
+        {
+          "text": "he would stay every day"
+        },
+        {
+          "text": "right by my window,",
+          "gapAfter": true
+        },
+        {
+          "text": "If I had a horse of my own,"
+        },
+        {
+          "text": "I only know"
+        },
+        {
+          "text": "that horse and I"
+        },
+        {
+          "text": "would not be lonely."
+        }
+      ],
+      "sentences": [
+        "I wish I had a horse."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_the_horse_march_1.mp3"
+      ],
+      "grammar": {
+        "title": "I wish I had a ~",
+        "lines": [
+          "I wish I had a ~ = ~가 있으면 좋겠다",
+          "(지금은 없지만 갖고 싶을 때)"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "wish-quiz",
+            "title": "I wish I had a ___ .",
+            "hint": "알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "'말 한 마리가 있으면 좋겠다.' 를 영어로?",
+                "opts": [
+                  "I wish I had a horse.",
+                  "I have a horse.",
+                  "I want a horse."
+                ],
+                "answer": "I wish I had a horse."
+              },
+              {
+                "q": "I wish I had a ___ . (강아지가 갖고 싶어요)",
+                "opts": [
+                  "puppy",
+                  "window",
+                  "march"
+                ],
+                "answer": "puppy"
+              },
+              {
+                "q": "I wish I had ~ 는 무슨 뜻?",
+                "opts": [
+                  "~가 있으면 좋겠다",
+                  "~가 있어서 좋다"
+                ],
+                "answer": "~가 있으면 좋겠다"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "I wish I had a horse,",
+              "I wish I had a horse of my own.",
+              "he would stay every day",
+              "by my window,"
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 갖고 싶은 것도 그려 보세요.",
+            "words": [
+              "I wish I had a horse.",
+              "by my window",
+              "March!"
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
     }
   ]
 };
