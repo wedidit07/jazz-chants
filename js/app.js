@@ -538,7 +538,7 @@
             '<div class="sec-head">' +
               '<span class="letter-badge">A</span>' +
               '<h2>Today\'s Sentences</h2>' +
-              '<span class="pill"><span class="letter-mini">C</span> Say It 3 Times!</span>' +
+              '<span class="pill">Say It 3 Times!</span>' +
             '</div>' +
             '<div class="speech-bar">' +
               '<span class="ctl-label">듣기 속도</span>' +
@@ -564,7 +564,7 @@
 
           '<section class="sec sec-doit">' +
             '<div class="sec-head big">' +
-              '<span class="letter-badge">D</span>' +
+              '<span class="letter-badge">C</span>' +
               '<h2>Let\'s Do It!</h2>' +
             '</div>' +
             '<div class="doit-grid">' + doIt + '</div>' +
