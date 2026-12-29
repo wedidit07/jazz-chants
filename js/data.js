@@ -1166,6 +1166,1180 @@ window.JAZZ_DATA = {
           }
         ]
       }
+    },
+    {
+      "id": "im-mad-at-you",
+      "kind": "CHANT",
+      "badge": "CHANT 08",
+      "title": "I'm Mad at You",
+      "topic": "화난 마음 · I'm mad at you / him / her",
+      "page": "Book 1 · p.32–35",
+      "accent": "#DC2626",
+      "audio": "assets/audio/im-mad-at-you.mp3",
+      "look": "assets/img/look-im-mad-at-you.webp",
+      "lookAlt": "I'm Mad at You 활동지: 화난 사람들의 6칸 그림(He's mad at ... / They're mad at ...)",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-im-mad-at-you-1.webp"
+          ],
+          "label": "I'm mad at you!"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-im-mad-at-you-2.webp"
+          ],
+          "label": "What did I do?"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-im-mad-at-you-3.webp"
+          ],
+          "label": "I'm mad at him!"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I'm mad at you."
+        },
+        {
+          "text": "What did I do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at you."
+        },
+        {
+          "text": "What did I do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at you."
+        },
+        {
+          "text": "What did I do?",
+          "echo": true
+        },
+        {
+          "text": "What's the matter?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at you.",
+          "gapAfter": true
+        },
+        {
+          "text": "I'm mad at her."
+        },
+        {
+          "text": "What did she do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at her."
+        },
+        {
+          "text": "What did she do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at her."
+        },
+        {
+          "text": "What did she do?",
+          "echo": true
+        },
+        {
+          "text": "What's the matter?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at you.",
+          "gapAfter": true
+        },
+        {
+          "text": "I'm mad at him."
+        },
+        {
+          "text": "What did he do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at him."
+        },
+        {
+          "text": "What did he do?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at him."
+        },
+        {
+          "text": "What did he do?",
+          "echo": true
+        },
+        {
+          "text": "What's the matter?",
+          "echo": true
+        },
+        {
+          "text": "I'm mad at you."
+        }
+      ],
+      "sentences": [
+        "I'm mad at you.",
+        "What did I do?",
+        "I'm mad at her.",
+        "What did she do?"
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_im_mad_at_you_1.mp3",
+        "assets/audio/sent_im_mad_at_you_2.mp3",
+        "assets/audio/sent_im_mad_at_you_3.mp3",
+        "assets/audio/sent_im_mad_at_you_4.mp3"
+      ],
+      "grammar": {
+        "title": "누구에게 화났을까?",
+        "lines": [
+          "누구에게 화났는지 말해요.",
+          "he → him   she → her   they → them",
+          "I'm mad at him/her/them."
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "match",
+            "id": "pronoun-match",
+            "title": "누구에게 화났니?",
+            "hint": "그림 속 사람과 알맞은 말을 차례대로 눌러 이어요.",
+            "pairs": [
+              {
+                "left": "남자 아이 (boy)",
+                "right": "him"
+              },
+              {
+                "left": "여자 아이 (girl)",
+                "right": "her"
+              },
+              {
+                "left": "여러 명 (kids)",
+                "right": "them"
+              }
+            ]
+          },
+          {
+            "kind": "choice",
+            "id": "pronoun-quiz",
+            "title": "her / him / them",
+            "hint": "빈칸에 알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "She is a girl. → I'm mad at ___.",
+                "opts": [
+                  "her",
+                  "him",
+                  "them"
+                ],
+                "answer": "her"
+              },
+              {
+                "q": "He is a boy. → I'm mad at ___.",
+                "opts": [
+                  "her",
+                  "him",
+                  "them"
+                ],
+                "answer": "him"
+              },
+              {
+                "q": "They are kids. → I'm mad at ___.",
+                "opts": [
+                  "her",
+                  "him",
+                  "them"
+                ],
+                "answer": "them"
+              },
+              {
+                "q": "'그녀가 뭘 했어?' 를 영어로?",
+                "opts": [
+                  "What did she do?",
+                  "What did he do?",
+                  "What did I do?"
+                ],
+                "answer": "What did she do?"
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 표정도 그려 보세요.",
+            "words": [
+              "I'm mad at you.",
+              "What did I do?",
+              "I'm mad at her."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "im-always-right",
+      "kind": "CHANT",
+      "badge": "CHANT 09",
+      "title": "I'm Always Right",
+      "topic": "맞아! 틀려! · That's right / That's wrong",
+      "page": "Book 1 · p.36–39",
+      "accent": "#7C3AED",
+      "audio": "assets/audio/im-always-right.mp3",
+      "look": "assets/img/look-im-always-right.webp",
+      "lookAlt": "I'm Always Right 활동지: 오른쪽·왼쪽 비교 문장과 Right/Wrong 체크 표",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-im-always-right-1.webp"
+          ],
+          "label": "I'm always right."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-im-always-right-2.webp"
+          ],
+          "label": "You're always wrong."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-im-always-right-3.webp"
+          ],
+          "label": "That's right!"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I'm right. Clap, Clap"
+        },
+        {
+          "text": "I'm always right."
+        },
+        {
+          "text": "I'm right. Clap, Clap"
+        },
+        {
+          "text": "I'm always right.",
+          "gapAfter": true
+        },
+        {
+          "text": "You're wrong. Clap, Clap",
+          "echo": true
+        },
+        {
+          "text": "You're always wrong.",
+          "echo": true
+        },
+        {
+          "text": "You're wrong. Clap, Clap",
+          "echo": true
+        },
+        {
+          "text": "You're always wrong.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "Sometimes I'm wrong.",
+          "gapAfter": true
+        },
+        {
+          "text": "That's right. Clap, Clap",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "Sometimes I'm wrong.",
+          "gapAfter": true
+        },
+        {
+          "text": "That's right. Clap, Clap",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "You're always wrong."
+        },
+        {
+          "text": "I'm right. Clap, Clap",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "You're always wrong."
+        },
+        {
+          "text": "I'm right. Clap, Clap",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "I'm always right.",
+        "You're always wrong.",
+        "That's right!"
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_im_always_right_1.mp3",
+        "assets/audio/sent_im_always_right_2.mp3",
+        "assets/audio/sent_im_always_right_3.mp3"
+      ],
+      "grammar": {
+        "title": "right의 두 가지 뜻",
+        "lines": [
+          "right = ① 맞는  ② 오른쪽",
+          "I'm ~ (나는) ↔ You're ~ (너는)",
+          "맞으면 That's right! 틀리면 That's wrong!"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "right-wrong",
+            "title": "That's right? That's wrong?",
+            "hint": "맞으면 That's right! 틀리면 That's wrong! 을 골라요.",
+            "questions": [
+              {
+                "q": "The sun is hot. → ?",
+                "opts": [
+                  "That's right!",
+                  "That's wrong!"
+                ],
+                "answer": "That's right!"
+              },
+              {
+                "q": "Snow is hot. → ?",
+                "opts": [
+                  "That's right!",
+                  "That's wrong!"
+                ],
+                "answer": "That's wrong!"
+              },
+              {
+                "q": "Ice cream is cold. → ?",
+                "opts": [
+                  "That's right!",
+                  "That's wrong!"
+                ],
+                "answer": "That's right!"
+              },
+              {
+                "q": "Fire is cold. → ?",
+                "opts": [
+                  "That's right!",
+                  "That's wrong!"
+                ],
+                "answer": "That's wrong!"
+              },
+              {
+                "q": "A bike is bigger than a pencil. → ?",
+                "opts": [
+                  "That's right!",
+                  "That's wrong!"
+                ],
+                "answer": "That's right!"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "I'm right. Clap, Clap",
+              "I'm always right.",
+              "You're wrong. Clap, Clap",
+              "You're always wrong."
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 그림도 그려 보세요.",
+            "words": [
+              "I'm always right.",
+              "You're always wrong.",
+              "That's right!"
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ive-got-a-secret",
+      "kind": "SONG",
+      "badge": "SONG 10",
+      "title": "I've Got a Secret",
+      "topic": "비밀 · I've got a secret / I won't tell",
+      "page": "Book 1 · p.40–43",
+      "accent": "#0F766E",
+      "audio": "assets/audio/ive-got-a-secret.mp3",
+      "look": "assets/img/look-ive-got-a-secret.webp",
+      "lookAlt": "I've Got a Secret 활동지: 수수께끼 알파벳 사이로 돌아다니는 생쥐와 알파벳 퍼즐 위의 고양이 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-secret-1.webp"
+          ],
+          "label": "a secret"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-secret-2.webp"
+          ],
+          "label": "Whisper it!"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-ive-got-a-secret-3.webp"
+          ],
+          "label": "I won't tell."
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I've got a secret, I won't tell."
+        },
+        {
+          "text": "I've got a secret, I won't tell."
+        },
+        {
+          "text": "I've got a secret, I won't tell."
+        },
+        {
+          "text": "I won't tell anybody here."
+        },
+        {
+          "text": "Tell me, tell me.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell."
+        },
+        {
+          "text": "Tell me, tell me.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell."
+        },
+        {
+          "text": "Tell me, tell me.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell."
+        },
+        {
+          "text": "I won't tell anybody here."
+        },
+        {
+          "text": "Say it softly.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't say it."
+        },
+        {
+          "text": "Say it softly.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't say it."
+        },
+        {
+          "text": "Say it softly.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't say it."
+        },
+        {
+          "text": "Whisper it in my ear.",
+          "echo": true
+        },
+        {
+          "text": "Tell me, tell me.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell you."
+        },
+        {
+          "text": "Tell him, tell him.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell him."
+        },
+        {
+          "text": "Tell her, tell her.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I won't tell her."
+        },
+        {
+          "text": "I won't tell anybody here."
+        },
+        {
+          "text": "Whisper it softly. pss pss",
+          "echo": true
+        },
+        {
+          "text": "Whisper it softly. pss pss",
+          "echo": true
+        },
+        {
+          "text": "Whisper it softly. pss pss",
+          "echo": true
+        },
+        {
+          "text": "I won't tell anybody here.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "I'll whisper it to you. pss pss"
+        },
+        {
+          "text": "I'll whisper it to you. pss pss"
+        },
+        {
+          "text": "I'll whisper it to you. pss pss"
+        },
+        {
+          "text": "but don't tell anybody here."
+        },
+        {
+          "text": "I won't!",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "I've got a secret.",
+        "I won't tell.",
+        "Tell me, tell me."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_ive_got_a_secret_1.mp3",
+        "assets/audio/sent_ive_got_a_secret_2.mp3",
+        "assets/audio/sent_ive_got_a_secret_3.mp3"
+      ],
+      "grammar": {
+        "title": "won't = will not",
+        "lines": [
+          "won't = will not (안 할 거야)",
+          "won't [오운트] ≠ want [원트]",
+          "I've got = I have (가지고 있어)"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "count",
+            "id": "count-wont",
+            "title": "won't 찾기!",
+            "hint": "가사에서 won't 를 모두 찾아 눌러 보세요.",
+            "target": "won't",
+            "lines": [
+              "I've got a secret, I won't tell.",
+              "I've got a secret, I won't tell.",
+              "I've got a secret, I won't tell.",
+              "I won't tell anybody here.",
+              "Tell me, tell me.",
+              "I won't tell.",
+              "Tell me, tell me.",
+              "I won't tell.",
+              "Tell me, tell me.",
+              "I won't tell.",
+              "I won't tell anybody here.",
+              "Say it softly.",
+              "I won't say it.",
+              "Say it softly.",
+              "I won't say it.",
+              "Say it softly.",
+              "I won't say it.",
+              "Whisper it in my ear.",
+              "Tell me, tell me.",
+              "I won't tell you.",
+              "Tell him, tell him.",
+              "I won't tell him.",
+              "Tell her, tell her.",
+              "I won't tell her.",
+              "I won't tell anybody here.",
+              "Whisper it softly. pss pss",
+              "Whisper it softly. pss pss",
+              "Whisper it softly. pss pss",
+              "I won't tell anybody here.",
+              "I'll whisper it to you. pss pss",
+              "I'll whisper it to you. pss pss",
+              "I'll whisper it to you. pss pss",
+              "but don't tell anybody here.",
+              "I won't!"
+            ]
+          },
+          {
+            "kind": "choice",
+            "id": "wont-quiz",
+            "title": "won't / want 고르기",
+            "hint": "문장에 알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "I ___ tell. (비밀을 말 안 할 거야)",
+                "opts": [
+                  "won't",
+                  "want"
+                ],
+                "answer": "won't"
+              },
+              {
+                "q": "I ___ to eat a hot dog.",
+                "opts": [
+                  "won't",
+                  "want"
+                ],
+                "answer": "want"
+              },
+              {
+                "q": "won't = ?",
+                "opts": [
+                  "will not",
+                  "want to"
+                ],
+                "answer": "will not"
+              },
+              {
+                "q": "I've got a secret = ?",
+                "opts": [
+                  "I have a secret.",
+                  "I want a secret."
+                ],
+                "answer": "I have a secret."
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 그림도 그려 보세요.",
+            "words": [
+              "I've got a secret.",
+              "I won't tell.",
+              "Tell me, tell me."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-away",
+      "kind": "CHANT",
+      "badge": "CHANT 11",
+      "title": "Go Away!",
+      "topic": "싫어! 들어와! · Go away! / Come on in!",
+      "page": "Book 1 · p.44–47",
+      "accent": "#EA580C",
+      "audio": "assets/audio/go-away.mp3",
+      "look": "assets/img/look-go-away.webp",
+      "lookAlt": "Go Away! 활동지: 단어 퍼즐이 적힌 옷을 입고 화난 얼굴을 한 남자 아이 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-go-away-1.webp",
+            "assets/img/chip-go-away-2.webp"
+          ],
+          "label": "Go away!"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-go-away-3.webp",
+            "assets/img/chip-go-away-4.webp"
+          ],
+          "label": "Come on in!"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-go-away-5.webp"
+          ],
+          "label": "Stop bothering me!"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "Go away!"
+        },
+        {
+          "text": "What?",
+          "echo": true
+        },
+        {
+          "text": "Go away!"
+        },
+        {
+          "text": "Stop bothering me!"
+        },
+        {
+          "text": "I'm not bothering you.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you are,"
+        },
+        {
+          "text": "No, I'm not.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you are,"
+        },
+        {
+          "text": "No, I'm not.",
+          "echo": true
+        },
+        {
+          "text": "You are too."
+        },
+        {
+          "text": "I am not.",
+          "echo": true
+        },
+        {
+          "text": "You are too."
+        },
+        {
+          "text": "I am not.",
+          "echo": true
+        },
+        {
+          "text": "You do it all the time."
+        },
+        {
+          "text": "I do not.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you do."
+        },
+        {
+          "text": "No, I don't.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you do."
+        },
+        {
+          "text": "No, I don't.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "You do too."
+        },
+        {
+          "text": "I do not.",
+          "echo": true
+        },
+        {
+          "text": "You do too."
+        },
+        {
+          "text": "I do not.",
+          "echo": true
+        },
+        {
+          "text": "You're just like your sister."
+        },
+        {
+          "text": "I am not.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you are,"
+        },
+        {
+          "text": "No, I'm not.",
+          "echo": true
+        },
+        {
+          "text": "Yes, you are."
+        },
+        {
+          "text": "No, I'm not.",
+          "echo": true
+        },
+        {
+          "text": "She does it all the time."
+        },
+        {
+          "text": "No, she doesn't.",
+          "echo": true
+        },
+        {
+          "text": "Yes, she does."
+        },
+        {
+          "text": "No, she doesn't.",
+          "echo": true
+        },
+        {
+          "text": "Go away!"
+        },
+        {
+          "text": "Go away!"
+        },
+        {
+          "text": "Stop bothering me!"
+        }
+      ],
+      "sentences": [
+        "Go away!",
+        "Yes, you are.",
+        "No, I'm not."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_go_away_1.mp3",
+        "assets/audio/sent_go_away_2.mp3",
+        "assets/audio/sent_go_away_3.mp3"
+      ],
+      "grammar": {
+        "title": "Go away! / Come on in!",
+        "lines": [
+          "싫을 때 → Go away!",
+          "반가울 때 → Come on in!",
+          "You are ~ 에는 No, I'm not. 으로 대답해요."
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "go-away-quiz",
+            "title": "Go away? Come on in?",
+            "hint": "상황에 알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "친구가 방에 놀러 왔어요. 반가워요!",
+                "opts": [
+                  "Come on in!",
+                  "Go away!"
+                ],
+                "answer": "Come on in!"
+              },
+              {
+                "q": "동생이 자꾸 괴롭혀요. 싫어!",
+                "opts": [
+                  "Come on in!",
+                  "Go away!"
+                ],
+                "answer": "Go away!"
+              },
+              {
+                "q": "'네가 괴롭히잖아!' 라고 할 때?",
+                "opts": [
+                  "Yes, you are.",
+                  "No, I'm not."
+                ],
+                "answer": "Yes, you are."
+              },
+              {
+                "q": "'Stop bothering me!' 는 무슨 뜻?",
+                "opts": [
+                  "괴롭히지 마!",
+                  "다시 해 봐!"
+                ],
+                "answer": "괴롭히지 마!"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "Go away!",
+              "Stop bothering me!",
+              "You are too.",
+              "I am not."
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 그려 보고 말해요",
+            "hint": "오늘의 문장을 골라 따라 쓰고 그림도 그려 보세요.",
+            "words": [
+              "Go away!",
+              "Come on in!",
+              "Stop bothering me."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "if-you-go-ill-go",
+      "kind": "SONG",
+      "badge": "SONG 12",
+      "title": "If You Go, I'll Go",
+      "topic": "조건 · If you go, I'll go",
+      "page": "Book 1 · p.48–51",
+      "accent": "#0284C7",
+      "audio": "assets/audio/if-you-go-ill-go.mp3",
+      "look": "assets/img/look-if-you-go-ill-go.webp",
+      "lookAlt": "If You Go, I'll Go 활동지: First Street·Second Street 마을 지도(WHERE WILL TOM GO?)",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-if-you-go-ill-go-1.webp",
+            "assets/img/chip-if-you-go-ill-go-2.webp"
+          ],
+          "label": "I'll go with you."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-if-you-go-ill-go-3.webp"
+          ],
+          "label": "If you go, I'll go."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-if-you-go-ill-go-4.webp"
+          ],
+          "label": "the candy store"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "If you go, I'll go,"
+        },
+        {
+          "text": "I'll go with you."
+        },
+        {
+          "text": "If you go, I'll go,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with you.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If you go, I'll go, I'll go too,"
+        },
+        {
+          "text": "If you go, I'll go too,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with you.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If she goes, I'll go, I'll go too,"
+        },
+        {
+          "text": "If she goes, I'll go,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with her,",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If she goes, I'll go, I'll go too,"
+        },
+        {
+          "text": "If she goes, I'll go,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with you.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If he goes, I'll go, I'll go too."
+        },
+        {
+          "text": "If he goes, I'll go,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with him,",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If he goes, I'll go, I'll go too,"
+        },
+        {
+          "text": "If he goes, I'll go,",
+          "echo": true
+        },
+        {
+          "text": "I'll go along with you.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If they go, we'll go, we'll go too."
+        },
+        {
+          "text": "If they go, we'll go,",
+          "echo": true
+        },
+        {
+          "text": "We'll go along with them.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "If they go, we'll go, we'll go too."
+        },
+        {
+          "text": "We'll go along with you.",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "If you go, I'll go.",
+        "If she goes, I'll go.",
+        "I'll go with you."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_if_you_go_ill_go_1.mp3",
+        "assets/audio/sent_if_you_go_ill_go_2.mp3",
+        "assets/audio/sent_if_you_go_ill_go_3.mp3"
+      ],
+      "grammar": {
+        "title": "go 와 goes",
+        "lines": [
+          "I, you, they → go",
+          "he, she → goes (s를 붙여요!)",
+          "with you / with her / with him / with them"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "go-goes",
+            "title": "go 일까? goes 일까?",
+            "hint": "빈칸에 알맞은 go 또는 goes를 골라 보세요.",
+            "questions": [
+              {
+                "q": "If you ___, I'll go.",
+                "opts": [
+                  "go",
+                  "goes"
+                ],
+                "answer": "go"
+              },
+              {
+                "q": "If she ___, I'll go.",
+                "opts": [
+                  "go",
+                  "goes"
+                ],
+                "answer": "goes"
+              },
+              {
+                "q": "If he ___, I'll go.",
+                "opts": [
+                  "go",
+                  "goes"
+                ],
+                "answer": "goes"
+              },
+              {
+                "q": "If they ___, we'll go.",
+                "opts": [
+                  "go",
+                  "goes"
+                ],
+                "answer": "go"
+              },
+              {
+                "q": "I'll ___ with you.",
+                "opts": [
+                  "go",
+                  "goes"
+                ],
+                "answer": "go"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "If you go, I'll go,",
+              "I'll go with you.",
+              "If she goes, I'll go,",
+              "I'll go along with her."
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 그림도 그려 보세요.",
+            "words": [
+              "If you go, I'll go.",
+              "If she goes, I'll go.",
+              "I'll go with you."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
     }
   ]
 };
