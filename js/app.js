@@ -31,17 +31,65 @@
 
   /* ---------------- state ---------------- */
 
+  function defaultCardState(card) {
+    switch (card.kind) {
+      case 'choice': return { solved: card.questions.map(function () { return false; }) };
+      case 'order': return { pick: [], done: false };
+      case 'match': return { done: card.pairs.map(function () { return false; }) };
+      case 'fill': return { done: card.items.map(function () { return false; }) };
+      case 'sort': return { done: card.items.map(function () { return false; }) };
+      case 'count': return { found: [] };
+      default: return {};
+    }
+  }
+
   function defaultSongState(song) {
     var st = { say: song.sentences.map(function () { return 0; }), done: false, repeat: 0, speed: 1, loop: false };
     if (song.doIt.type === 'ernie') {
       st.greet = song.doIt.greet.questions.map(function () { return false; });
       st.order = false;
       st.orderPick = [];
-    } else {
+    } else if (song.doIt.type === 'giveMeAC') {
       st.spell = [];
       st.an = [];
+    } else {
+      st.cards = {};
+      (song.doIt.cards || []).forEach(function (c) { st.cards[c.id] = defaultCardState(c); });
     }
     return st;
+  }
+
+  function findCard(song, cardId) {
+    var cards = (song && song.doIt && song.doIt.cards) || [];
+    for (var i = 0; i < cards.length; i++) if (cards[i].id === cardId) return cards[i];
+    return null;
+  }
+
+  function traceDef(song) {
+    if (song.doIt.type === 'ernie') return song.doIt.trace;
+    if (song.doIt.type === 'cards') {
+      for (var i = 0; i < song.doIt.cards.length; i++) if (song.doIt.cards[i].kind === 'trace') return song.doIt.cards[i];
+    }
+    return null;
+  }
+
+  function countWordNorm(w) {
+    return String(w).toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+  }
+
+  function countTargets(card) {
+    var target = countWordNorm(card.target);
+    var tokens = [];
+    (card.lines || []).forEach(function (line, li) {
+      String(line).split(/\s+/).forEach(function (raw, ti) {
+        if (!raw) return;
+        var norm = countWordNorm(raw);
+        tokens.push({ k: li * 1000 + ti, li: li, ti: ti, raw: raw, norm: norm, hit: norm === target });
+      });
+    });
+    var total = 0;
+    tokens.forEach(function (t) { if (t.hit) total++; });
+    return { tokens: tokens, total: total, target: target };
   }
 
   function defaultState() {
@@ -76,13 +124,37 @@
             cur.orderPick = src.orderPick.filter(function (n) { return typeof n === 'number' && n >= 0 && n < max; });
             if (cur.orderPick.length > max) cur.orderPick = cur.orderPick.slice(0, max);
           }
-        } else {
+        } else if (song.doIt.type === 'giveMeAC') {
           if (Array.isArray(src.spell)) {
             cur.spell = src.spell.filter(function (id) { return song.doIt.spelling.words.some(function (w) { return w.id === id; }); });
           }
           if (Array.isArray(src.an)) {
             cur.an = src.an.filter(function (l) { return song.doIt.anQuiz.items.indexOf(l) >= 0; });
           }
+        } else if (song.doIt.type === 'cards' && src.cards && typeof src.cards === 'object') {
+          (song.doIt.cards || []).forEach(function (c) {
+            var cs = src.cards[c.id];
+            var def = cur.cards[c.id];
+            if (!cs || !def || typeof cs !== 'object') return;
+            if (c.kind === 'choice' && Array.isArray(cs.solved) && cs.solved.length === def.solved.length) {
+              def.solved = cs.solved.map(Boolean);
+            } else if (c.kind === 'order') {
+              if (Array.isArray(cs.pick)) {
+                def.pick = cs.pick.filter(function (n) { return typeof n === 'number' && n >= 0 && n < c.answer.length; });
+                if (def.pick.length > c.answer.length) def.pick = def.pick.slice(0, c.answer.length);
+                // 순서가 어긋난 저장값은 버린다
+                for (var pi = 0; pi < def.pick.length; pi++) if (def.pick[pi] !== pi) { def.pick = def.pick.slice(0, pi); break; }
+              }
+              def.done = !!cs.done && def.pick.length >= c.answer.length;
+            } else if ((c.kind === 'match' || c.kind === 'fill' || c.kind === 'sort') && Array.isArray(cs.done) && cs.done.length === def.done.length) {
+              def.done = cs.done.map(Boolean);
+            } else if (c.kind === 'count' && Array.isArray(cs.found)) {
+              var targets = countTargets(c);
+              def.found = cs.found.filter(function (n) {
+                return targets.tokens.some(function (t) { return t.k === n && t.hit; });
+              });
+            }
+          });
         }
       });
       return base;
@@ -372,17 +444,60 @@
     return { view: 'home' };
   }
 
+  function kindOf(song) {
+    if (song.kind) return song.kind;
+    return song.badge.indexOf('CHANT') === 0 ? 'CHANT' : 'SONG';
+  }
+
+  function hexToRgb(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    if (!isFinite(n)) return '0,0,0';
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+  }
+
+  function mixHex(hex, target, t) {
+    var a = hexToRgb(hex).split(',').map(Number);
+    var b = hexToRgb(target).split(',').map(Number);
+    var out = a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); });
+    return '#' + out.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+  }
+
+  /* 곡별 포인트 색: 기존 1·2곡은 CSS 클래스(--song-orange/--song-blue), 신규 곡은 accent에서 파생 */
+  function accentStyle(song) {
+    if (song.id === 'ernie' || song.id === 'give-me-a-c' || !song.accent) return '';
+    var a = song.accent;
+    return ' style="--accent:' + a + ';--accent-dark:' + mixHex(a, '#000000', 0.18) +
+      ';--accent-soft:' + mixHex(a, '#ffffff', 0.90) +
+      ';--accent-line:' + mixHex(a, '#ffffff', 0.76) +
+      ';--accent-wash:' + mixHex(a, '#ffffff', 0.95) +
+      ';--accent-glow:rgba(' + hexToRgb(a) + ',.18)"';
+  }
+
+  function badgeHtml(song) {
+    var k = kindOf(song);
+    return '<span class="badge badge--' + esc(song.id) + ' badge--' + k.toLowerCase() + '">' +
+      (k === 'CHANT' ? ICON.mic : ICON.music) + '<span>' + esc(song.badge) + '</span></span>';
+  }
+
   function homeView() {
+    var total = DATA.songs.length;
+    var doneCount = DATA.songs.filter(function (s) { return state.songs[s.id].done; }).length;
+    var songCount = DATA.songs.filter(function (s) { return kindOf(s) === 'SONG'; }).length;
+    var chantCount = total - songCount;
+    var pct = total ? Math.round((doneCount / total) * 100) : 0;
+
     var cards = DATA.songs.map(function (song) {
       var st = state.songs[song.id];
       return '' +
-        '<a class="song-card song-card--' + esc(song.id) + (st.done ? ' is-done' : '') + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기">' +
+        '<a class="song-card song-card--' + esc(song.id) + (st.done ? ' is-done' : '') + '" data-kind="' + kindOf(song) + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기"' + accentStyle(song) + '>' +
           '<div class="song-card-art">' +
             '<img src="' + song.look + '" alt="' + esc(song.lookAlt) + '" loading="lazy">' +
             (st.done ? '<span class="stamp-mini" aria-label="완료"><span>참<br>잘했어요!</span></span>' : '') +
           '</div>' +
           '<div class="song-card-body">' +
-            '<span class="badge badge--' + esc(song.id) + '">' + esc(song.badge) + '</span>' +
+            badgeHtml(song) +
             '<h2>' + esc(song.title) + '</h2>' +
             '<p class="song-topic">' + esc(song.topic) + '</p>' +
             '<div class="song-card-foot">' +
@@ -405,8 +520,19 @@
         '</div>' +
       '</header>' +
       '<main class="page home-main">' +
+        '<section class="progress-card" aria-label="전체 학습 진도">' +
+          '<div class="progress-top">' +
+            '<div class="progress-title"><span class="progress-k">전체 진도</span>' +
+              '<strong>완료 도장 <b>' + doneCount + '</b> / ' + total + '곡</strong></div>' +
+            '<span class="progress-pct">' + pct + '%</span>' +
+          '</div>' +
+          '<div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + doneCount + '"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="progress-meta"><span class="pm pm--song">' + ICON.music + ' 노래(SONG) ' + songCount + '곡</span>' +
+            '<span class="pm pm--chant">' + ICON.mic + ' 챈트(CHANT) ' + chantCount + '곡</span>' +
+            '<span class="pm pm--done">' + ICON.star + ' 도장 ' + doneCount + '개</span></div>' +
+        '</section>' +
         '<div class="song-grid">' + cards + '</div>' +
-        '<p class="home-foot">Jazz Chants Book 1 · 2곡 파일럿 · Song 01 Ernie / Chant 02 Give Me a C</p>' +
+        '<p class="home-foot">Jazz Chants Book 1 · 20곡 전체 수록 · Song 01 Ernie ~ Song 21 The Horse March</p>' +
       '</main>';
   }
 
@@ -426,11 +552,11 @@
       '</nav>';
 
     return '' +
-      '<header class="songbar songbar--' + esc(song.id) + '">' +
+      '<header class="songbar songbar--' + esc(song.id) + '"' + accentStyle(song) + '>' +
         '<div class="songbar-in">' +
           '<a class="round-btn back" href="#/" aria-label="홈으로">' + ICON.back + '</a>' +
           '<div class="songbar-title">' +
-            '<span class="badge badge--' + esc(song.id) + '">' + esc(song.badge) + '</span>' +
+            badgeHtml(song) +
             '<h1>' + esc(song.title) + '</h1>' +
           '</div>' +
           (st.done ? '<span class="done-pill" id="barDone">' + ICON.star + ' 완료</span>' : '<span class="done-pill" id="barDone" hidden>' + ICON.star + ' 완료</span>') +
@@ -451,7 +577,10 @@
         '<button type="button" class="lyric-line" data-action="lyric" data-i="' + i + '" aria-pressed="false">' + esc(l.text) + '</button></li>';
     }).join('');
     var wordChips = song.words.map(function (w) {
-      return '<div class="word-chip"><span class="word-chip-img"><img src="' + w.img + '" alt="" loading="lazy"></span><span>' + esc(w.label) + '</span></div>';
+      var imgs = w.imgs || [w.img];
+      return '<div class="word-chip"><span class="word-chip-img' + (imgs.length > 1 ? ' multi' : '') + '">' +
+        imgs.map(function (src) { return '<img src="' + src + '" alt="" loading="lazy">'; }).join('') +
+        '</span><span>' + esc(w.label) + '</span></div>';
     }).join('');
     var speeds = [0.75, 1, 1.25];
 
@@ -485,7 +614,7 @@
               '</div>' +
               '<p class="audio-error" id="audioError" hidden>음원을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>' +
             '</section>' +
-            '<section class="words-row" aria-label="노래 속 낱말">' + wordChips + '</section>' +
+            '<section class="words-row words-row--' + song.words.length + '" aria-label="노래 속 낱말">' + wordChips + '</section>' +
             '<section class="card lyrics-card" aria-label="가사">' +
               '<div class="lyrics-head">' +
                 '<h2>가사 · Lyrics</h2>' +
@@ -529,7 +658,7 @@
     }).join('');
 
     var slowOn = state.sayRate === 'slow';
-    var doIt = song.doIt.type === 'ernie' ? ernieDoIt(song) : giveMeADoIt(song);
+    var doIt = song.doIt.type === 'ernie' ? ernieDoIt(song) : (song.doIt.type === 'giveMeAC' ? giveMeADoIt(song) : cardsDoIt(song));
 
     return '' +
       '<main class="page study-page">' +
@@ -647,7 +776,10 @@
   }
 
   function traceInner(song) {
-    var t = song.doIt.trace;
+    return traceInnerFromDef(song.doIt.trace);
+  }
+
+  function traceInnerFromDef(t) {
     var colors = ['#176951', '#F28C28', '#2F6BFF', '#D6336C'];
     return '' +
       '<div class="doit-head"><h3>' + esc(t.title) + '</h3></div>' +
@@ -822,6 +954,226 @@
       '<div class="card doit-card an-card" id="anCard">' + anCardInner(song) + '</div>';
   }
 
+  /* ---------------- Do It: 공용 카드 활동 (Book 1 신규 18곡) ---------------- */
+
+  var matchSel = {};
+
+  function cardState(song, card) { return state.songs[song.id].cards[card.id]; }
+
+  function cardHead(card, cur, total) {
+    return '<div class="doit-head"><h3>' + esc(card.title) + '</h3><span class="progress-pill">' + cur + ' / ' + total + '</span></div>';
+  }
+
+  function cardResetBtn(card) {
+    return '<button type="button" class="btn ghost card-reset-btn" data-action="card-reset" data-id="' + esc(card.id) + '">다시 풀기</button>';
+  }
+
+  function cardAllDone(card, msg) {
+    return '<div class="all-done"><div class="all-done-emoji">🎉</div><p>' + esc(msg) + '</p>' + cardResetBtn(card) + '</div>';
+  }
+
+  function cardsDoIt(song) {
+    return song.doIt.cards.map(function (card) {
+      var cls = 'card doit-card doit-card--' + card.kind + (card.kind === 'trace' ? ' trace-card' : '');
+      return '<div class="' + cls + '" id="card-' + esc(card.id) + '">' + cardInner(song, card) + '</div>';
+    }).join('');
+  }
+
+  function cardInner(song, card) {
+    switch (card.kind) {
+      case 'choice': return choiceCardInner(song, card);
+      case 'order': return genOrderInner(song, card);
+      case 'match': return matchCardInner(song, card);
+      case 'fill': return fillCardInner(song, card);
+      case 'sort': return sortCardInner(song, card);
+      case 'count': return countCardInner(song, card);
+      case 'trace': return traceInnerFromDef(card);
+    }
+    return '';
+  }
+
+  function refreshCard(song, card) {
+    var el = $('card-' + card.id);
+    if (el) el.innerHTML = cardInner(song, card);
+    updateStudyProgress(song);
+  }
+
+  /* 객관식 */
+  function choiceCardInner(song, card) {
+    var cs = cardState(song, card);
+    var done = cs.solved.filter(Boolean).length;
+    var qs = card.questions.map(function (q, qi) {
+      var solved = !!cs.solved[qi];
+      var opts = q.opts.map(function (op, oi) {
+        var cls = 'opt-btn';
+        if (solved && op === q.answer) cls += ' correct';
+        return '<button type="button" class="' + cls + '" data-action="choice" data-id="' + esc(card.id) + '" data-q="' + qi + '" data-o="' + oi + '"' + (solved ? ' disabled' : '') + '>' + esc(op) + '</button>';
+      }).join('');
+      return '' +
+        '<div class="quiz-q' + (solved ? ' solved' : '') + '" data-q="' + qi + '">' +
+          '<p class="q-title"><span class="q-num">Q' + (qi + 1) + '</span>' + esc(q.q) + '</p>' +
+          '<div class="opts">' + opts + '</div>' +
+          '<p class="q-feedback" aria-live="polite">' + (solved ? '정답이에요!' : '') + '</p>' +
+        '</div>';
+    }).join('');
+    var all = done >= card.questions.length;
+    return cardHead(card, done, card.questions.length) +
+      '<p class="hint">' + esc(card.hint) + '</p>' + qs +
+      (all ? cardAllDone(card, card.questions.length + '문제를 모두 맞혔어요!') : '');
+  }
+
+  /* 가사 순서 맞추기 (카드형) */
+  function genOrderInner(song, card) {
+    var cs = cardState(song, card);
+    var ans = card.answer;
+    var placed = cs.pick || [];
+    var done = !!cs.done || placed.length >= ans.length;
+    var key = song.id + ':' + card.id;
+    var order = orderShuffles[key];
+    if (!order || order.length !== ans.length) {
+      var arr = ans.map(function (_, i) { return i; });
+      for (var tries = 0; tries < 20; tries++) {
+        shuffle(arr);
+        if (!arr.every(function (v, i) { return v === i; })) break;
+      }
+      order = arr;
+      orderShuffles[key] = order;
+    }
+    var slots = ans.map(function (_, i) {
+      var filled = i < placed.length;
+      return '<li class="order-slot' + (filled ? ' filled' : '') + '">' +
+        '<span class="slot-num">' + (i + 1) + '</span>' +
+        '<span class="slot-text">' + (filled ? esc(ans[i]) : '?') + '</span></li>';
+    }).join('');
+    var cards = order.map(function (origIdx) {
+      var used = placed.indexOf(origIdx) >= 0;
+      return '<button type="button" class="order-card' + (used ? ' used' : '') + '" data-action="gorder" data-id="' + esc(card.id) + '" data-i="' + origIdx + '"' + (used || done ? ' disabled' : '') + '>' + esc(ans[origIdx]) + '</button>';
+    }).join('');
+    return cardHead(card, Math.min(placed.length, ans.length), ans.length) +
+      '<p class="hint">' + esc(card.hint) + '</p>' +
+      '<ol class="order-slots">' + slots + '</ol>' +
+      '<div class="order-bank">' + cards + '</div>' +
+      '<p class="feedback' + (done ? ' ok' : '') + '" id="gorderFeedback-' + esc(card.id) + '" aria-live="polite">' + (done ? '정답이에요! 노래 가사를 순서대로 놓았어요.' : '&nbsp;') + '</p>' +
+      (done ? cardResetBtn(card) : '');
+  }
+
+  /* 짝 이어 맞추기 */
+  function matchCardInner(song, card) {
+    var cs = cardState(song, card);
+    var sel = typeof matchSel[card.id] === 'number' ? matchSel[card.id] : -1;
+    var key = song.id + ':match:' + card.id;
+    var order = orderShuffles[key];
+    if (!order || order.length !== card.pairs.length) {
+      var arr = card.pairs.map(function (_, i) { return i; });
+      for (var tries = 0; tries < 20; tries++) {
+        shuffle(arr);
+        if (arr.some(function (v, i) { return v !== i; })) break;
+      }
+      order = arr;
+      orderShuffles[key] = order;
+    }
+    var done = cs.done.filter(Boolean).length;
+    var leftHtml = card.pairs.map(function (p, i) {
+      var ok = !!cs.done[i];
+      return '<button type="button" class="match-item' + (ok ? ' done' : '') + (sel === i ? ' sel' : '') + '" data-action="match-left" data-id="' + esc(card.id) + '" data-i="' + i + '"' + (ok ? ' disabled' : '') + '>' + esc(p.left) + '</button>';
+    }).join('');
+    var rightHtml = order.map(function (pi) {
+      var p = card.pairs[pi];
+      var ok = !!cs.done[pi];
+      return '<button type="button" class="match-item' + (ok ? ' done' : '') + '" data-action="match-right" data-id="' + esc(card.id) + '" data-i="' + pi + '"' + (ok ? ' disabled' : '') + '>' + esc(p.right) + '</button>';
+    }).join('');
+    var fb = sel >= 0 ? '이제 오른쪽에서 짝을 골라 보세요.' : (done >= card.pairs.length ? '모두 이었어요!' : '왼쪽에서 하나를 먼저 골라 보세요.');
+    return cardHead(card, done, card.pairs.length) +
+      '<p class="hint">' + esc(card.hint) + '</p>' +
+      '<div class="match-board" id="match-' + esc(card.id) + '">' +
+        '<div class="match-col">' + leftHtml + '</div>' +
+        '<div class="match-col">' + rightHtml + '</div>' +
+      '</div>' +
+      '<p class="feedback" id="matchFeedback-' + esc(card.id) + '" aria-live="polite">' + fb + '</p>' +
+      (done >= card.pairs.length ? '<div class="card-reset-row">' + cardResetBtn(card) + '</div>' : '');
+  }
+
+  /* 빈칸 채우기 */
+  function fillCardInner(song, card) {
+    var cs = cardState(song, card);
+    var active = -1;
+    for (var i = 0; i < card.items.length; i++) if (!cs.done[i]) { active = i; break; }
+    var rows = card.items.map(function (it, idx) {
+      var isDone = !!cs.done[idx];
+      var isActive = idx === active;
+      var blank = isDone
+        ? '<span class="fill-blank done">' + esc(it.answer) + '</span>'
+        : '<span class="fill-blank' + (isActive ? ' active' : '') + '">____</span>';
+      return '<div class="fill-row' + (isDone ? ' done' : '') + (isActive ? ' active' : '') + '">' +
+        '<span class="fill-num">' + (idx + 1) + '</span>' +
+        '<span class="fill-sentence">' + esc(it.before) + blank + esc(it.after) + '</span>' +
+      '</div>';
+    }).join('');
+    var done = cs.done.filter(Boolean).length;
+    var bankHtml = '';
+    if (active >= 0) {
+      var bank = card.items[active].bank || card.bank || [];
+      bankHtml = '<div class="bank fill-bank" role="group" aria-label="빈칸에 넣을 말">' + bank.map(function (w) {
+        return '<button type="button" class="word-btn" data-action="fill-pick" data-id="' + esc(card.id) + '" data-w="' + esc(w) + '">' + esc(w) + '</button>';
+      }).join('') + '</div>';
+    }
+    return cardHead(card, done, card.items.length) +
+      '<p class="hint">' + esc(card.hint) + '</p>' +
+      '<div class="fill-list">' + rows + '</div>' + bankHtml +
+      '<p class="feedback' + (active < 0 ? ' ok' : '') + '" id="fillFeedback-' + esc(card.id) + '" aria-live="polite">' + (active < 0 ? '모두 완성했어요!' : '&nbsp;') + '</p>' +
+      (active < 0 ? '<div class="card-reset-row">' + cardResetBtn(card) + '</div>' : '');
+  }
+
+  /* 두 칸으로 나누기 (Hot / Cold 등) */
+  function sortCardInner(song, card) {
+    var cs = cardState(song, card);
+    var cols = card.columns;
+    var rows = card.items.map(function (it, idx) {
+      var isDone = !!cs.done[idx];
+      var btns = cols.map(function (c) {
+        var cls = 'sort-btn';
+        if (isDone && c === it.answer) cls += ' correct';
+        return '<button type="button" class="' + cls + '" data-action="sort" data-id="' + esc(card.id) + '" data-i="' + idx + '" data-c="' + esc(c) + '"' + (isDone ? ' disabled' : '') + '>' + esc(c) + '</button>';
+      }).join('');
+      return '<div class="sort-row' + (isDone ? ' done' : '') + '">' +
+        (it.img ? '<span class="sort-img"><img src="' + it.img + '" alt="" loading="lazy"></span>' : '') +
+        '<span class="sort-label">' + esc(it.label) + '</span>' +
+        '<span class="sort-opts">' + btns + '</span>' +
+      '</div>';
+    }).join('');
+    var done = cs.done.filter(Boolean).length;
+    var all = done >= card.items.length;
+    return cardHead(card, done, card.items.length) +
+      '<p class="hint">' + esc(card.hint) + '</p>' +
+      '<div class="sort-col-head"><span class="sort-img"></span><span class="sort-label"></span><span class="sort-opts sort-cols">' + cols.map(function (c) { return '<b>' + esc(c) + '</b>'; }).join('') + '</span></div>' +
+      '<div class="sort-list">' + rows + '</div>' +
+      '<p class="feedback' + (all ? ' ok' : '') + '" id="sortFeedback-' + esc(card.id) + '" aria-live="polite">' + (all ? card.items.length + '개를 모두 맞혔어요!' : '&nbsp;') + '</p>' +
+      (all ? '<div class="card-reset-row">' + cardResetBtn(card) + '</div>' : '');
+  }
+
+  /* 낱말 찾아 세기 (won't 찾기) */
+  function countCardInner(song, card) {
+    var cs = cardState(song, card);
+    var t = countTargets(card);
+    var foundSet = {};
+    cs.found.forEach(function (k) { foundSet[k] = true; });
+    var found = cs.found.length;
+    var all = found >= t.total;
+    var linesHtml = card.lines.map(function (line, li) {
+      var toks = t.tokens.filter(function (tk) { return tk.li === li; });
+      return '<div class="count-line">' + toks.map(function (tk) {
+        var isFound = !!foundSet[tk.k];
+        return '<button type="button" class="count-word' + (isFound ? ' found' : '') + '" data-action="count" data-id="' + esc(card.id) + '" data-k="' + tk.k + '"' + (isFound || all ? ' disabled' : '') + '>' + esc(tk.raw) + '</button>';
+      }).join(' ') + '</div>';
+    }).join('');
+    return cardHead(card, found, t.total) +
+      '<p class="hint">' + esc(card.hint) + '</p>' +
+      '<div class="count-lines" id="count-' + esc(card.id) + '">' + linesHtml + '</div>' +
+      '<p class="feedback' + (all ? ' ok' : '') + '" id="countFeedback-' + esc(card.id) + '" aria-live="polite">' +
+        (all ? '찾았다! ' + esc(card.target) + ' 는 모두 ' + t.total + '개!' : '찾은 개수 ' + found + ' / ' + t.total) + '</p>' +
+      (all ? '<div class="card-reset-row">' + cardResetBtn(card) + '</div>' : '');
+  }
+
   /* ---------------- completion ---------------- */
 
   function completionParts(song) {
@@ -834,9 +1186,21 @@
     if (song.doIt.type === 'ernie') {
       parts.push({ label: '인사말 고르기', cur: st.greet.filter(Boolean).length, total: song.doIt.greet.questions.length });
       parts.push({ label: '가사 순서 맞추기', cur: Math.min(st.orderPick.length, song.doIt.order.answer.length), total: song.doIt.order.answer.length });
-    } else {
+    } else if (song.doIt.type === 'giveMeAC') {
       parts.push({ label: '스펠링 퀴즈', cur: st.spell.length, total: song.doIt.spelling.words.length });
       parts.push({ label: 'a / an 고르기', cur: st.an.length, total: song.doIt.anQuiz.items.length });
+    } else {
+      (song.doIt.cards || []).forEach(function (card) {
+        if (card.kind === 'trace') return;
+        var cs = st.cards[card.id];
+        if (!cs) return;
+        if (card.kind === 'choice') parts.push({ label: card.title, cur: cs.solved.filter(Boolean).length, total: card.questions.length });
+        else if (card.kind === 'order') parts.push({ label: card.title, cur: Math.min(cs.pick.length, card.answer.length), total: card.answer.length });
+        else if (card.kind === 'match') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.pairs.length });
+        else if (card.kind === 'fill') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.items.length });
+        else if (card.kind === 'sort') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.items.length });
+        else if (card.kind === 'count') parts.push({ label: card.title, cur: cs.found.length, total: countTargets(card).total });
+      });
     }
     return parts;
   }
@@ -1013,7 +1377,8 @@
   }
 
   function initTrace(song) {
-    var t = song.doIt.trace;
+    var t = traceDef(song);
+    if (!t) return;
     if (!trace.word) trace.word = t.words[0];
     if (trace.word !== '__free' && t.words.indexOf(trace.word) < 0) trace.word = t.words[0];
     sizeTraceCanvas();
@@ -1080,7 +1445,7 @@
       bindPlayerUI(song);
     } else {
       ui = {};
-      if (song.doIt.type === 'ernie') initTrace(song);
+      if (traceDef(song)) initTrace(song);
     }
   }
 
@@ -1267,6 +1632,63 @@
         updateStudyProgress(song);
         break;
       }
+      case 'choice': {
+        if (!song) break;
+        var chCard = findCard(song, el.dataset.id);
+        if (chCard) handleChoice(song, chCard, Number(el.dataset.q), Number(el.dataset.o));
+        break;
+      }
+      case 'gorder': {
+        if (!song) break;
+        var goCard = findCard(song, el.dataset.id);
+        if (goCard) handleGenOrder(song, goCard, Number(el.dataset.i));
+        break;
+      }
+      case 'match-left': {
+        if (!song) break;
+        var mlCard = findCard(song, el.dataset.id);
+        if (!mlCard) break;
+        var mlIdx = Number(el.dataset.i);
+        matchSel[mlCard.id] = matchSel[mlCard.id] === mlIdx ? -1 : mlIdx;
+        refreshCard(song, mlCard);
+        break;
+      }
+      case 'match-right': {
+        if (!song) break;
+        var mrCard = findCard(song, el.dataset.id);
+        if (mrCard) handleMatch(song, mrCard, Number(el.dataset.i), el);
+        break;
+      }
+      case 'fill-pick': {
+        if (!song) break;
+        var fpCard = findCard(song, el.dataset.id);
+        if (fpCard) handleFillPick(song, fpCard, el.dataset.w);
+        break;
+      }
+      case 'sort': {
+        if (!song) break;
+        var soCard = findCard(song, el.dataset.id);
+        if (soCard) handleSortPick(song, soCard, Number(el.dataset.i), el.dataset.c, el);
+        break;
+      }
+      case 'count': {
+        if (!song) break;
+        var ctCard = findCard(song, el.dataset.id);
+        if (ctCard) handleCountPick(song, ctCard, Number(el.dataset.k), el);
+        break;
+      }
+      case 'card-reset': {
+        if (!song) break;
+        var rsCard = findCard(song, el.dataset.id);
+        if (!rsCard) break;
+        st.cards[rsCard.id] = defaultCardState(rsCard);
+        matchSel[rsCard.id] = -1;
+        delete orderShuffles[song.id + ':' + rsCard.id];
+        delete orderShuffles[song.id + ':match:' + rsCard.id];
+        save();
+        refreshCard(song, rsCard);
+        break;
+      }
       case 'stamp': {
         if (!song) break;
         if (!isComplete(song) && !st.done) break;
@@ -1410,6 +1832,119 @@
           ? 'A, E, I, O 처럼 <b>아·에·이·오</b>로 시작하면 <b>an</b>을 써요.'
           : 'B, C, T 앞에는 <b>a</b>를 써요.';
       }
+    }
+  }
+
+  /* ---------------- 카드형 활동 핸들러 ---------------- */
+
+  function handleChoice(song, card, qi, oi) {
+    var cs = cardState(song, card);
+    var q = card.questions[qi];
+    if (!q || cs.solved[qi]) return;
+    if (q.opts[oi] === q.answer) {
+      cs.solved[qi] = true;
+      save();
+      refreshCard(song, card);
+    } else {
+      var block = document.querySelector('#card-' + card.id + ' .quiz-q[data-q="' + qi + '"]');
+      if (block) {
+        var btn = block.querySelector('.opt-btn[data-o="' + oi + '"]');
+        shakeEl(btn);
+        var fb = block.querySelector('.q-feedback');
+        if (fb) fb.textContent = '다시 골라 볼까요?';
+      }
+    }
+  }
+
+  function handleGenOrder(song, card, i) {
+    var cs = cardState(song, card);
+    if (cs.done) return;
+    var placed = cs.pick;
+    if (placed.length >= card.answer.length) return;
+    if (i === placed.length) {
+      placed.push(i);
+      if (placed.length >= card.answer.length) cs.done = true;
+      save();
+      refreshCard(song, card);
+    } else {
+      var btn = document.querySelector('#card-' + card.id + ' .order-card[data-i="' + i + '"]');
+      shakeEl(btn);
+      var fb = $('gorderFeedback-' + card.id);
+      if (fb && !fb.classList.contains('ok')) fb.textContent = '다음에 오는 가사를 골라 보세요!';
+    }
+  }
+
+  function handleMatch(song, card, rightIdx, btn) {
+    var cs = cardState(song, card);
+    if (cs.done[rightIdx]) return;
+    var sel = matchSel[card.id];
+    var fb = $('matchFeedback-' + card.id);
+    if (typeof sel !== 'number' || sel < 0) {
+      if (fb) fb.textContent = '왼쪽에서 하나를 먼저 골라 보세요.';
+      shakeEl(document.querySelector('#card-' + card.id));
+      return;
+    }
+    if (sel === rightIdx) {
+      cs.done[sel] = true;
+      matchSel[card.id] = -1;
+      save();
+      refreshCard(song, card);
+    } else {
+      shakeEl(btn);
+      if (fb) fb.textContent = '짝이 아니에요. 다시 골라 볼까요?';
+      matchSel[card.id] = -1;
+      refreshCard(song, card);
+      var fb2 = $('matchFeedback-' + card.id);
+      if (fb2) fb2.textContent = '짝이 아니에요. 다시 골라 볼까요?';
+    }
+  }
+
+  function handleFillPick(song, card, w) {
+    var cs = cardState(song, card);
+    var active = -1;
+    for (var i = 0; i < card.items.length; i++) if (!cs.done[i]) { active = i; break; }
+    if (active < 0) return;
+    var fb = $('fillFeedback-' + card.id);
+    if (w === card.items[active].answer) {
+      cs.done[active] = true;
+      save();
+      refreshCard(song, card);
+    } else {
+      shakeEl(document.querySelector('#card-' + card.id + ' .fill-bank'));
+      if (fb) fb.textContent = '다시 골라 볼까요?';
+    }
+  }
+
+  function handleSortPick(song, card, idx, col, btn) {
+    var cs = cardState(song, card);
+    if (cs.done[idx]) return;
+    if (col === card.items[idx].answer) {
+      cs.done[idx] = true;
+      save();
+      refreshCard(song, card);
+    } else {
+      shakeEl(btn);
+      var fb = $('sortFeedback-' + card.id);
+      if (fb) fb.textContent = '다시 생각해 볼까요?';
+    }
+  }
+
+  function handleCountPick(song, card, k, btn) {
+    var cs = cardState(song, card);
+    var t = countTargets(card);
+    var hit = null;
+    for (var i = 0; i < t.tokens.length; i++) if (t.tokens[i].k === k) { hit = t.tokens[i]; break; }
+    var fb = $('countFeedback-' + card.id);
+    if (!hit) return;
+    if (hit.hit) {
+      if (cs.found.indexOf(k) < 0) {
+        cs.found.push(k);
+        save();
+        refreshCard(song, card);
+      }
+    } else {
+      shakeEl(btn);
+      if (fb) fb.textContent = '다른 낱말이에요. ' + card.target + ' 를 찾아보세요!';
     }
   }
 
