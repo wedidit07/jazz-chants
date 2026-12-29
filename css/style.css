@@ -935,8 +935,7 @@ body.modal-open { overflow: hidden; }
   .complete-card { padding: 18px 16px; }
   .songbar-in { padding: 8px 14px 2px; gap: 10px; }
   .tabs { padding: 2px 14px 8px; gap: 6px; }
-  .tab { min-height: 46px; border-radius: 14px; padding: 6px 6px; }
-  .round-btn { width: 44px; height: 44px; }
+  .tab { min-height: 48px; border-radius: 14px; padding: 6px 6px; }
   .player-card { padding: 16px 16px; }
   .play-btn { width: 68px; height: 68px; }
   .play-btn svg { width: 32px; height: 32px; }
@@ -952,7 +951,8 @@ body.modal-open { overflow: hidden; }
   .repeat-row { justify-content: center; }
   .say-row { padding: 14px 14px; }
   .say-actions { gap: 8px; }
-  .say-stars .star-btn { width: 42px; height: 42px; padding: 5px; }
+  .listen-btn { padding: 8px 12px; font-size: 18px; }
+  .say-stars .star-btn { width: 48px; height: 48px; padding: 6px; }
   .speech-bar { padding: 10px 12px; }
   .speech-hint { flex-basis: 100%; }
   .say-stars { margin-left: 0; }
@@ -960,15 +960,15 @@ body.modal-open { overflow: hidden; }
   .grammar { padding: 14px 14px; }
   .letter-badge { width: 38px; height: 38px; font-size: 20px; border-radius: 12px; }
   .pill { font-size: 14px; padding: 5px 10px; }
-  .slot { width: 42px; height: 48px; font-size: 26px; }
-  .slots { gap: 5px; }
+  .slot { width: 46px; height: 50px; font-size: 26px; }
+  .slots { gap: 4px; }
   .letter-btn { width: 50px; height: 50px; font-size: 23px; border-radius: 14px; }
   .quest-bank, .bank { gap: 6px; }
   .spell-example { gap: 8px; padding: 8px 10px; }
   .spell-example img { width: 46px; height: 46px; }
   .an-btn { min-width: 96px; min-height: 58px; font-size: 27px; }
   .tool-btn { font-size: 15px; padding: 8px 12px; }
-  .swatch { width: 44px; height: 44px; }
+  .swatch { width: 48px; height: 48px; }
   .pager { padding: 0 14px 36px; }
   .pager-btn { padding: 8px 12px; font-size: 16px; min-height: 54px; }
   .modal { padding: 16px; }
