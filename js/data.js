@@ -2340,6 +2340,982 @@ window.JAZZ_DATA = {
           }
         ]
       }
+    },
+    {
+      "id": "who-is-sylvia",
+      "kind": "CHANT",
+      "badge": "CHANT 13",
+      "title": "Who Is Sylvia?",
+      "topic": "이름 · starts with / ends with",
+      "page": "Book 1 · p.52–55",
+      "accent": "#C026D3",
+      "audio": "assets/audio/who-is-sylvia.mp3",
+      "look": "assets/img/look-who-is-sylvia.webp",
+      "lookAlt": "Who Is Sylvia? 활동지: Peter·Mary·Sally·Tom 그림과 이름의 첫 글자·끝 글자 질문",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-who-is-sylvia-1.webp"
+          ],
+          "label": "Sylvia"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-who-is-sylvia-2.webp"
+          ],
+          "label": "S-Y-L-V-I-A"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-who-is-sylvia-3.webp"
+          ],
+          "label": "starts with S"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "Who has a name that starts with S?"
+        },
+        {
+          "text": "I do."
+        },
+        {
+          "text": "She does.",
+          "echo": true
+        },
+        {
+          "text": "What's her name?"
+        },
+        {
+          "text": "Sylvia.",
+          "echo": true
+        },
+        {
+          "text": "Who has a name that ends with A?"
+        },
+        {
+          "text": "I do."
+        },
+        {
+          "text": "She does.",
+          "echo": true
+        },
+        {
+          "text": "What's her name?"
+        },
+        {
+          "text": "Sylvia.",
+          "echo": true
+        },
+        {
+          "text": "Who has a name with a V in the middle?"
+        },
+        {
+          "text": "I do."
+        },
+        {
+          "text": "She does.",
+          "echo": true
+        },
+        {
+          "text": "What's her name?"
+        },
+        {
+          "text": "Sylvia.",
+          "echo": true
+        },
+        {
+          "text": "Who has a name with an L in the middle?"
+        },
+        {
+          "text": "I do."
+        },
+        {
+          "text": "She does.",
+          "echo": true
+        },
+        {
+          "text": "What's her name?"
+        },
+        {
+          "text": "Sylvia.",
+          "echo": true
+        },
+        {
+          "text": "Who is Sylvia?"
+        },
+        {
+          "text": "I am."
+        },
+        {
+          "text": "She is.",
+          "echo": true
+        },
+        {
+          "text": "What's her name?"
+        },
+        {
+          "text": "SYLVIA!",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "Who has a name that starts with S?",
+        "I do.",
+        "She does."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_who_is_sylvia_1.mp3",
+        "assets/audio/sent_who_is_sylvia_2.mp3",
+        "assets/audio/sent_who_is_sylvia_3.mp3"
+      ],
+      "grammar": {
+        "title": "starts with ~ / ends with ~",
+        "lines": [
+          "starts with ~ = ~로 시작해요",
+          "ends with ~ = ~로 끝나요",
+          "대답: 나 → I do.  그 아이(여) → She does.  (남) → He does."
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "sylvia-quiz",
+            "title": "Sylvia의 이름을 알아봐요",
+            "hint": "Sylvia 라는 이름에 대해 골라 보세요.",
+            "questions": [
+              {
+                "q": "Sylvia 는 어떤 글자로 시작해요?",
+                "opts": [
+                  "S",
+                  "A",
+                  "V"
+                ],
+                "answer": "S"
+              },
+              {
+                "q": "Sylvia 는 어떤 글자로 끝나요?",
+                "opts": [
+                  "S",
+                  "A",
+                  "L"
+                ],
+                "answer": "A"
+              },
+              {
+                "q": "'S로 시작해' 를 영어로?",
+                "opts": [
+                  "starts with S",
+                  "ends with S"
+                ],
+                "answer": "starts with S"
+              },
+              {
+                "q": "'A로 끝나' 를 영어로?",
+                "opts": [
+                  "starts with A",
+                  "ends with A"
+                ],
+                "answer": "ends with A"
+              },
+              {
+                "q": "이름 가운데에 V가 있는 이름은?",
+                "opts": [
+                  "Sylvia",
+                  "Sally",
+                  "Peter"
+                ],
+                "answer": "Sylvia"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "Who has a name that starts with S?",
+              "I do.",
+              "She does.",
+              "What's her name?",
+              "Sylvia."
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "내 이름을 영어로 써요",
+            "hint": "문장을 골라 내 이름을 영어로 따라 써 보세요.",
+            "words": [
+              "My name is ____.",
+              "My name starts with __.",
+              "My name ends with __."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-color-is-the-sun",
+      "kind": "CHANT",
+      "badge": "CHANT 14",
+      "title": "What Color Is the Sun?",
+      "topic": "색깔과 느낌 · What color is ~? / How does it feel?",
+      "page": "Book 1 · p.56–59",
+      "accent": "#65A30D",
+      "audio": "assets/audio/what-color-is-the-sun.mp3",
+      "look": "assets/img/look-what-color-is-the-sun.webp",
+      "lookAlt": "What Color Is the Sun? 활동지: 구름 위의 해와 눈, 온도계 그림, 색깔 빈칸 문장",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-what-color-is-the-sun-1.webp"
+          ],
+          "label": "The sun is gold."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-what-color-is-the-sun-2.webp"
+          ],
+          "label": "The snow is white."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-what-color-is-the-sun-3.webp"
+          ],
+          "label": "How does it feel?"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "What color is the sun?"
+        },
+        {
+          "text": "The sun is gold.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "How does it feel?"
+        },
+        {
+          "text": "Nice and warm.",
+          "echo": true
+        },
+        {
+          "text": "What color is the snow?"
+        },
+        {
+          "text": "The snow is white,",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "How does it feel?"
+        },
+        {
+          "text": "Nice and cold.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun feels good."
+        },
+        {
+          "text": "How does it feel?",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun feels good."
+        },
+        {
+          "text": "How does it feel?",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun is warm."
+        },
+        {
+          "text": "The sun is gold."
+        },
+        {
+          "text": "The snow is white.",
+          "echo": true
+        },
+        {
+          "text": "The snow is cold.",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun feels good."
+        },
+        {
+          "text": "How does it feel?",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun feels good."
+        },
+        {
+          "text": "How does it feel?",
+          "echo": true,
+          "gapAfter": true
+        },
+        {
+          "text": "The sun feels warm."
+        },
+        {
+          "text": "The snow feels cold."
+        },
+        {
+          "text": "The snow is white.",
+          "echo": true
+        },
+        {
+          "text": "The sun is gold.",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "What color is the sun?",
+        "The sun is gold.",
+        "How does it feel?"
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_what_color_is_the_sun_1.mp3",
+        "assets/audio/sent_what_color_is_the_sun_2.mp3",
+        "assets/audio/sent_what_color_is_the_sun_3.mp3"
+      ],
+      "grammar": {
+        "title": "What color is ~?",
+        "lines": [
+          "What color is ~? = ~는 무슨 색이야?",
+          "The ~ is (색깔). 로 대답해요.",
+          "How does it feel? = 느낌이 어때?"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "color-quiz",
+            "title": "색깔과 느낌 고르기",
+            "hint": "알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "What color is the sun? → ?",
+                "opts": [
+                  "The sun is gold.",
+                  "The sun is white."
+                ],
+                "answer": "The sun is gold."
+              },
+              {
+                "q": "What color is the snow? → ?",
+                "opts": [
+                  "The snow is white.",
+                  "The snow is gold."
+                ],
+                "answer": "The snow is white."
+              },
+              {
+                "q": "How does the sun feel?",
+                "opts": [
+                  "Nice and warm.",
+                  "Nice and cold."
+                ],
+                "answer": "Nice and warm."
+              },
+              {
+                "q": "How does the snow feel?",
+                "opts": [
+                  "Nice and warm.",
+                  "Nice and cold."
+                ],
+                "answer": "Nice and cold."
+              }
+            ]
+          },
+          {
+            "kind": "fill",
+            "id": "color-fill",
+            "title": "Color Hunting! 색깔 찾기",
+            "hint": "빈칸을 누르고 알맞은 색깔 단어를 골라 문장을 완성해요.",
+            "bank": [
+              "gold",
+              "white",
+              "red",
+              "blue",
+              "yellow",
+              "green"
+            ],
+            "items": [
+              {
+                "before": "The sun is ",
+                "after": ".",
+                "answer": "gold"
+              },
+              {
+                "before": "The snow is ",
+                "after": ".",
+                "answer": "white"
+              },
+              {
+                "before": "The apple is ",
+                "after": ".",
+                "answer": "red"
+              },
+              {
+                "before": "The sky is ",
+                "after": ".",
+                "answer": "blue"
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 그림도 그려 보세요.",
+            "words": [
+              "What color is the sun?",
+              "The sun is gold.",
+              "How does it feel?"
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "downtown",
+      "kind": "SONG",
+      "badge": "SONG 15",
+      "title": "Downtown",
+      "topic": "하고 싶어 · want to / going to",
+      "page": "Book 1 · p.60–63",
+      "accent": "#6D28D9",
+      "audio": "assets/audio/downtown.mp3",
+      "look": "assets/img/look-downtown.webp",
+      "lookAlt": "Downtown 활동지: DOWNTOWN 이 적힌 자전거 그림과 단어 순서 문제",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-downtown-1.webp"
+          ],
+          "label": "downtown"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-downtown-2.webp"
+          ],
+          "label": "ride my bike"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-downtown-3.webp"
+          ],
+          "label": "the swimming pool"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "I want to go downtown and fool around."
+        },
+        {
+          "text": "I want to fool around and go downtown."
+        },
+        {
+          "text": "I'm going to ride my bike right past the school."
+        },
+        {
+          "text": "I'm going to jump into the swimming pool."
+        },
+        {
+          "text": "I'm going to watch the people come and go."
+        },
+        {
+          "text": "I'm going to say, “Hello, hello, hello!”"
+        },
+        {
+          "text": "If you want to, you can go with me."
+        },
+        {
+          "text": "We'll have a wonderful time."
+        }
+      ],
+      "sentences": [
+        "I want to go downtown.",
+        "I'm going to ride my bike."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_downtown_1.mp3",
+        "assets/audio/sent_downtown_2.mp3"
+      ],
+      "grammar": {
+        "title": "want to → wanna / going to → gonna",
+        "lines": [
+          "want to → wanna (하고 싶어)",
+          "going to → gonna (할 거야)",
+          "노래에서는 줄여서 빠르게 불러요!"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "choice",
+            "id": "wanna-gonna",
+            "title": "want to 일까? going to 일까?",
+            "hint": "알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "want to = ?",
+                "opts": [
+                  "wanna",
+                  "gonna"
+                ],
+                "answer": "wanna"
+              },
+              {
+                "q": "going to = ?",
+                "opts": [
+                  "wanna",
+                  "gonna"
+                ],
+                "answer": "gonna"
+              },
+              {
+                "q": "I ___ go downtown. (가고 싶어)",
+                "opts": [
+                  "want to",
+                  "going to"
+                ],
+                "answer": "want to"
+              },
+              {
+                "q": "I'm ___ ride my bike. (탈 거야)",
+                "opts": [
+                  "going to",
+                  "want to"
+                ],
+                "answer": "going to"
+              }
+            ]
+          },
+          {
+            "kind": "order",
+            "id": "order",
+            "title": "가사 순서 맞추기",
+            "hint": "노래 가사를 순서대로 눌러 보세요.",
+            "answer": [
+              "I want to go downtown and fool around.",
+              "I'm going to ride my bike right past the school.",
+              "I'm going to jump into the swimming pool.",
+              "If you want to, you can go with me."
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "내가 하고 싶은 것을 써요",
+            "hint": "문장을 골라 따라 쓰고 하고 싶은 일을 그려 보세요.",
+            "words": [
+              "I want to go downtown.",
+              "I'm going to ride my bike.",
+              "I'm going to jump into the swimming pool."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheres-mine-is-this-mine",
+      "kind": "CHANT",
+      "badge": "CHANT 16",
+      "title": "Where's Mine? Is This Mine?",
+      "topic": "누구 거야? · mine / his / hers / theirs",
+      "page": "Book 1 · p.64–67",
+      "accent": "#DB2777",
+      "audio": "assets/audio/wheres-mine-is-this-mine.mp3",
+      "look": "assets/img/look-wheres-mine-is-this-mine.webp",
+      "lookAlt": "Where's Mine? Is This Mine? 활동지: 옷장 네 개와 야구공·가방·우산·책 그림",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-wheres-mine-is-this-mine-1.webp"
+          ],
+          "label": "That's mine."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-wheres-mine-is-this-mine-2.webp",
+            "assets/img/chip-wheres-mine-is-this-mine-3.webp"
+          ],
+          "label": "That's his."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-wheres-mine-is-this-mine-4.webp"
+          ],
+          "label": "That's hers."
+        },
+        {
+          "imgs": [
+            "assets/img/chip-wheres-mine-is-this-mine-5.webp"
+          ],
+          "label": "That's theirs."
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "Where's mine? Is this mine?"
+        },
+        {
+          "text": "No, that's hers.",
+          "echo": true
+        },
+        {
+          "text": "Where's mine? Is this mine?"
+        },
+        {
+          "text": "No, that's his.",
+          "echo": true
+        },
+        {
+          "text": "Where are mine? Are these mine?"
+        },
+        {
+          "text": "No, those are theirs.",
+          "echo": true
+        },
+        {
+          "text": "Where are mine? Where are mine?"
+        },
+        {
+          "text": "Yours are there,",
+          "echo": true
+        },
+        {
+          "text": "on the chair.",
+          "echo": true
+        },
+        {
+          "text": "Where?"
+        },
+        {
+          "text": "On the chair.",
+          "echo": true
+        }
+      ],
+      "sentences": [
+        "That's mine.",
+        "That's his.",
+        "That's hers.",
+        "That's theirs."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_wheres_mine_is_this_mine_1.mp3",
+        "assets/audio/sent_wheres_mine_is_this_mine_2.mp3",
+        "assets/audio/sent_wheres_mine_is_this_mine_3.mp3",
+        "assets/audio/sent_wheres_mine_is_this_mine_4.mp3"
+      ],
+      "grammar": {
+        "title": "나의 것 · his / hers / theirs",
+        "lines": [
+          "나의 것 → mine",
+          "그의 것 → his",
+          "그녀의 것 → hers",
+          "그들의 것 → theirs"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "match",
+            "id": "whose-match",
+            "title": "누구 거야?",
+            "hint": "사람과 알맞은 말을 차례대로 눌러 이어요.",
+            "pairs": [
+              {
+                "left": "나 (I)",
+                "right": "mine"
+              },
+              {
+                "left": "그 (he)",
+                "right": "his"
+              },
+              {
+                "left": "그녀 (she)",
+                "right": "hers"
+              },
+              {
+                "left": "그들 (they)",
+                "right": "theirs"
+              }
+            ]
+          },
+          {
+            "kind": "choice",
+            "id": "whose-quiz",
+            "title": "That's ___ .",
+            "hint": "알맞은 말을 골라 보세요.",
+            "questions": [
+              {
+                "q": "She has a pink umbrella. → That's ___.",
+                "opts": [
+                  "hers",
+                  "his",
+                  "mine"
+                ],
+                "answer": "hers"
+              },
+              {
+                "q": "He has a brown bag. → That's ___.",
+                "opts": [
+                  "hers",
+                  "his",
+                  "mine"
+                ],
+                "answer": "his"
+              },
+              {
+                "q": "I have a baseball. → That's ___.",
+                "opts": [
+                  "mine",
+                  "hers",
+                  "theirs"
+                ],
+                "answer": "mine"
+              },
+              {
+                "q": "They have books. → Those are ___.",
+                "opts": [
+                  "theirs",
+                  "mine",
+                  "his"
+                ],
+                "answer": "theirs"
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 내 물건도 그려 보세요.",
+            "words": [
+              "That's mine.",
+              "That's his.",
+              "That's hers.",
+              "That's theirs."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "when-i-was-a-baby",
+      "kind": "SONG",
+      "badge": "SONG 17",
+      "title": "When I Was a Baby",
+      "topic": "예전에 · When I was a ~ / used to ~",
+      "page": "Book 1 · p.68–71",
+      "accent": "#15803D",
+      "audio": "assets/audio/when-i-was-a-baby.mp3",
+      "look": "assets/img/look-when-i-was-a-baby.webp",
+      "lookAlt": "When I Was a Baby 활동지: 알파벳이 적힌 물고기 그림(CAT, BIRDS, FLY, BABY, SWIM, DOG, BARK ...)",
+      "lookCaption": "그림을 보며 노래 내용을 상상해요",
+      "singCaption": "가사를 보며 신나게 노래해요",
+      "words": [
+        {
+          "imgs": [
+            "assets/img/chip-when-i-was-a-baby-1.webp"
+          ],
+          "label": "cry"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-when-i-was-a-baby-2.webp"
+          ],
+          "label": "bark"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-when-i-was-a-baby-3.webp"
+          ],
+          "label": "purr"
+        },
+        {
+          "imgs": [
+            "assets/img/chip-when-i-was-a-baby-4.webp"
+          ],
+          "label": "fly"
+        }
+      ],
+      "lyrics": [
+        {
+          "text": "When I was a baby, a baby, a baby,"
+        },
+        {
+          "text": "When I was a baby, I used to cry."
+        },
+        {
+          "text": "When I was a baby, a baby, a baby,"
+        },
+        {
+          "text": "When I was a baby, I used to cry.",
+          "gapAfter": true
+        },
+        {
+          "text": "When I was a dog, I used to bark."
+        },
+        {
+          "text": "When I was a kitten, I used to purr."
+        },
+        {
+          "text": "When I was a bird, I used to fly."
+        },
+        {
+          "text": "But when I was a baby, a baby, a baby,"
+        },
+        {
+          "text": "When I was a baby, I used to cry.",
+          "gapAfter": true
+        },
+        {
+          "text": "When I was a fish, I used to swim."
+        },
+        {
+          "text": "When I was a tiger, I used to bite."
+        },
+        {
+          "text": "When I was a bluebird, I used to fly."
+        },
+        {
+          "text": "But when I was a baby, a baby, a baby,"
+        },
+        {
+          "text": "When I was a baby, I used to cry."
+        }
+      ],
+      "sentences": [
+        "When I was a baby,",
+        "I used to cry."
+      ],
+      "sentenceAudio": [
+        "assets/audio/sent_when_i_was_a_baby_1.mp3",
+        "assets/audio/sent_when_i_was_a_baby_2.mp3"
+      ],
+      "grammar": {
+        "title": "When I was a ~ / used to ~",
+        "lines": [
+          "When I was a ~ = 내가 ~였을 때",
+          "used to ~ = (예전에) ~하곤 했어",
+          "bark, purr, fly, cry, swim, bite"
+        ]
+      },
+      "doIt": {
+        "type": "cards",
+        "cards": [
+          {
+            "kind": "match",
+            "id": "animal-match",
+            "title": "누가 울고, 누가 짖을까?",
+            "hint": "동물과 알맞은 말을 차례대로 눌러 이어요.",
+            "pairs": [
+              {
+                "left": "baby",
+                "right": "cry"
+              },
+              {
+                "left": "dog",
+                "right": "bark"
+              },
+              {
+                "left": "kitten",
+                "right": "purr"
+              },
+              {
+                "left": "bird",
+                "right": "fly"
+              },
+              {
+                "left": "fish",
+                "right": "swim"
+              }
+            ]
+          },
+          {
+            "kind": "fill",
+            "id": "used-to-fill",
+            "title": "When I was a ___, I used to ___ .",
+            "hint": "빈칸을 누르고 알맞은 말을 골라 문장을 완성해요.",
+            "bank": [
+              "dog",
+              "kitten",
+              "bird",
+              "cry",
+              "bark",
+              "purr",
+              "fly"
+            ],
+            "items": [
+              {
+                "before": "When I was a ",
+                "after": ", I used to bark.",
+                "answer": "dog"
+              },
+              {
+                "before": "When I was a ",
+                "after": ", I used to purr.",
+                "answer": "kitten"
+              },
+              {
+                "before": "When I was a ",
+                "after": ", I used to fly.",
+                "answer": "bird"
+              },
+              {
+                "before": "When I was a baby, I used to ",
+                "after": ".",
+                "answer": "cry"
+              }
+            ]
+          },
+          {
+            "kind": "trace",
+            "id": "draw",
+            "title": "Let's Draw! 따라 쓰기",
+            "hint": "오늘의 문장을 골라 따라 쓰고 아기 때 모습도 그려 보세요.",
+            "words": [
+              "When I was a baby,",
+              "I used to cry."
+            ],
+            "free": "자유 그리기"
+          }
+        ]
+      }
     }
   ]
 };
