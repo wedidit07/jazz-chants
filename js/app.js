@@ -15,10 +15,8 @@
     loop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.5l3.5 3.5L17 9.5M20.5 6H8a4.5 4.5 0 0 0-4.5 4.5M7 21.5L3.5 18 7 14.5M3.5 18H16a4.5 4.5 0 0 0 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     eraser: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 19.5l-4.6-4.6a1.5 1.5 0 0 1 0-2.12l7.35-7.35a1.5 1.5 0 0 1 2.12 0l5.3 5.3a1.5 1.5 0 0 1 0 2.12l-6.65 6.65z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.6 8.9l5.6 5.6M6.5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     clear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.8h4V7M7.2 7l1 12.2h7.6l1-12.2M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.6V5.6l9-1.9v11.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 5.6l9-1.9v3.2l-9 1.9z" fill="currentColor"/><circle cx="6.6" cy="17.8" r="3" fill="currentColor"/><circle cx="15.6" cy="15.7" r="3" fill="currentColor"/></svg>',
-    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4M8.6 20.8h6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
-    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4M8.6 20.8h6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
   };
 
   function esc(s) {
@@ -44,7 +42,7 @@
   }
 
   function defaultSongState(song) {
-    var st = { say: song.sentences.map(function () { return 0; }), done: false, repeat: 0, speed: 1, loop: false };
+    var st = { say: song.sentences.map(function () { return 0; }), repeat: 0, speed: 1, loop: false };
     if (song.doIt.type === 'ernie') {
       st.greet = song.doIt.greet.questions.map(function () { return false; });
       st.order = false;
@@ -112,7 +110,6 @@
         if (Array.isArray(src.say) && src.say.length === cur.say.length) {
           cur.say = src.say.map(function (n) { return Math.max(0, Math.min(3, Number(n) || 0)); });
         }
-        cur.done = !!src.done;
         cur.repeat = Math.max(0, Math.min(5, Number(src.repeat) || 0));
         cur.speed = [0.75, 1, 1.25].indexOf(Number(src.speed)) >= 0 ? Number(src.speed) : 1;
         cur.loop = !!src.loop;
@@ -483,27 +480,21 @@
 
   function homeView() {
     var total = DATA.songs.length;
-    var doneCount = DATA.songs.filter(function (s) { return state.songs[s.id].done; }).length;
     var songCount = DATA.songs.filter(function (s) { return kindOf(s) === 'SONG'; }).length;
     var chantCount = total - songCount;
-    var pct = total ? Math.round((doneCount / total) * 100) : 0;
 
     var cards = DATA.songs.map(function (song) {
-      var st = state.songs[song.id];
       return '' +
-        '<a class="song-card song-card--' + esc(song.id) + (st.done ? ' is-done' : '') + '" data-kind="' + kindOf(song) + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기"' + accentStyle(song) + '>' +
+        '<a class="song-card song-card--' + esc(song.id) + '" data-kind="' + kindOf(song) + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기"' + accentStyle(song) + '>' +
           '<div class="song-card-art">' +
             '<img src="' + song.look + '" alt="' + esc(song.lookAlt) + '" loading="lazy">' +
-            (st.done ? '<span class="stamp-mini" aria-label="완료"><span>참<br>잘했어요!</span></span>' : '') +
           '</div>' +
           '<div class="song-card-body">' +
             badgeHtml(song) +
             '<h2>' + esc(song.title) + '</h2>' +
             '<p class="song-topic">' + esc(song.topic) + '</p>' +
             '<div class="song-card-foot">' +
-              (st.done
-                ? '<span class="status ok">' + ICON.check + ' 완료!</span><span class="go">' + ICON.arrowRight + '</span>'
-                : '<span class="status">시작하기</span><span class="go">' + ICON.arrowRight + '</span>') +
+              '<span class="status">시작하기</span><span class="go">' + ICON.arrowRight + '</span>' +
             '</div>' +
           '</div>' +
         '</a>';
@@ -520,24 +511,16 @@
         '</div>' +
       '</header>' +
       '<main class="page home-main">' +
-        '<section class="progress-card" aria-label="전체 학습 진도">' +
-          '<div class="progress-top">' +
-            '<div class="progress-title"><span class="progress-k">전체 진도</span>' +
-              '<strong>완료 도장 <b>' + doneCount + '</b> / ' + total + '곡</strong></div>' +
-            '<span class="progress-pct">' + pct + '%</span>' +
-          '</div>' +
-          '<div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + doneCount + '"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="progress-meta"><span class="pm pm--song">' + ICON.music + ' 노래(SONG) ' + songCount + '곡</span>' +
-            '<span class="pm pm--chant">' + ICON.mic + ' 챈트(CHANT) ' + chantCount + '곡</span>' +
-            '<span class="pm pm--done">' + ICON.star + ' 도장 ' + doneCount + '개</span></div>' +
-        '</section>' +
+        '<p class="home-kinds" aria-label="수록 곡 구성">' +
+          '<span class="pm pm--song">' + ICON.music + ' 노래(SONG) ' + songCount + '곡</span>' +
+          '<span class="pm pm--chant">' + ICON.mic + ' 챈트(CHANT) ' + chantCount + '곡</span>' +
+        '</p>' +
         '<div class="song-grid">' + cards + '</div>' +
         '<p class="home-foot">Jazz Chants Book 1 · 20곡 전체 수록 · Song 01 Ernie ~ Song 21 The Horse March</p>' +
       '</main>';
   }
 
   function songView(song, tab) {
-    var st = state.songs[song.id];
     var idx = DATA.songs.indexOf(song);
     var prev = DATA.songs[idx - 1];
     var next = DATA.songs[idx + 1];
@@ -559,7 +542,6 @@
             badgeHtml(song) +
             '<h1>' + esc(song.title) + '</h1>' +
           '</div>' +
-          (st.done ? '<span class="done-pill" id="barDone">' + ICON.star + ' 완료</span>' : '<span class="done-pill" id="barDone" hidden>' + ICON.star + ' 완료</span>') +
         '</div>' +
         '<nav class="tabs" role="tablist" aria-label="활동 선택">' +
           '<a class="tab tab--sing' + (tab === 'sing' ? ' active' : '') + '" role="tab" aria-selected="' + (tab === 'sing') + '" href="#/song/' + song.id + '/sing">' + ICON.music + '<span>Let\'s Sing!</span></a>' +
@@ -586,14 +568,8 @@
 
     return '' +
       '<main class="page sing-page">' +
-        '<div class="sing-grid">' +
-          '<section class="card look-card">' +
-            '<div class="sec-label">' + ICON.eye + '<span>Let\'s Look!</span></div>' +
-            '<img class="look-img" src="' + song.look + '" alt="' + esc(song.lookAlt) + '">' +
-            '<p class="look-cap">' + esc(song.lookCaption) + '</p>' +
-          '</section>' +
-          '<div class="sing-main">' +
-            '<section class="card player-card" aria-label="노래 듣기">' +
+        '<div class="sing-main">' +
+          '<section class="card player-card" aria-label="노래 듣기">' +
               '<div class="player-top">' +
                 '<button type="button" class="play-btn" id="playBtn" aria-label="재생">' + ICON.play + '</button>' +
                 '<div class="player-meta">' +
@@ -632,7 +608,6 @@
               '</div>' +
             '</section>' +
             '<p class="sing-note">' + esc(song.singCaption) + '</p>' +
-          '</div>' +
         '</div>' +
       '</main>';
   }
@@ -698,8 +673,6 @@
             '</div>' +
             '<div class="doit-grid">' + doIt + '</div>' +
           '</section>' +
-
-          '<section class="card complete-card" id="completeCard">' + completeCardInner(song) + '</section>' +
         '</div>' +
       '</main>';
   }
@@ -995,7 +968,6 @@
   function refreshCard(song, card) {
     var el = $('card-' + card.id);
     if (el) el.innerHTML = cardInner(song, card);
-    updateStudyProgress(song);
   }
 
   /* 객관식 */
@@ -1174,75 +1146,6 @@
       (all ? '<div class="card-reset-row">' + cardResetBtn(card) + '</div>' : '');
   }
 
-  /* ---------------- completion ---------------- */
-
-  function completionParts(song) {
-    var st = state.songs[song.id];
-    var parts = [{
-      label: 'Say It 3 Times!',
-      cur: st.say.filter(function (c) { return c >= 3; }).length,
-      total: song.sentences.length
-    }];
-    if (song.doIt.type === 'ernie') {
-      parts.push({ label: '인사말 고르기', cur: st.greet.filter(Boolean).length, total: song.doIt.greet.questions.length });
-      parts.push({ label: '가사 순서 맞추기', cur: Math.min(st.orderPick.length, song.doIt.order.answer.length), total: song.doIt.order.answer.length });
-    } else if (song.doIt.type === 'giveMeAC') {
-      parts.push({ label: '스펠링 퀴즈', cur: st.spell.length, total: song.doIt.spelling.words.length });
-      parts.push({ label: 'a / an 고르기', cur: st.an.length, total: song.doIt.anQuiz.items.length });
-    } else {
-      (song.doIt.cards || []).forEach(function (card) {
-        if (card.kind === 'trace') return;
-        var cs = st.cards[card.id];
-        if (!cs) return;
-        if (card.kind === 'choice') parts.push({ label: card.title, cur: cs.solved.filter(Boolean).length, total: card.questions.length });
-        else if (card.kind === 'order') parts.push({ label: card.title, cur: Math.min(cs.pick.length, card.answer.length), total: card.answer.length });
-        else if (card.kind === 'match') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.pairs.length });
-        else if (card.kind === 'fill') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.items.length });
-        else if (card.kind === 'sort') parts.push({ label: card.title, cur: cs.done.filter(Boolean).length, total: card.items.length });
-        else if (card.kind === 'count') parts.push({ label: card.title, cur: cs.found.length, total: countTargets(card).total });
-      });
-    }
-    return parts;
-  }
-
-  function isComplete(song) {
-    return completionParts(song).every(function (p) { return p.cur >= p.total; });
-  }
-
-  function completeCardInner(song) {
-    var st = state.songs[song.id];
-    var parts = completionParts(song);
-    var allDone = parts.every(function (p) { return p.cur >= p.total; });
-    var canStamp = allDone || st.done;
-    var list = parts.map(function (p) {
-      var ok = p.cur >= p.total;
-      return '<li class="' + (ok ? 'ok' : '') + '"><span class="tick">' + (ok ? ICON.check : '') + '</span>' +
-        '<span class="cl-label">' + esc(p.label) + '</span><b>' + p.cur + ' / ' + p.total + '</b></li>';
-    }).join('');
-    return '' +
-      '<div class="complete-head"><h3>학습 완료</h3>' + (st.done ? '<span class="done-pill inline">' + ICON.star + ' 완료했어요!</span>' : '') + '</div>' +
-      '<ul class="checklist">' + list + '</ul>' +
-      '<button type="button" class="stamp-btn" id="stampBtn" data-action="stamp"' + (canStamp ? '' : ' disabled') + '>' +
-        (st.done ? '도장 다시 보기' : '참 잘했어요! 도장 받기') + '</button>' +
-      '<p class="complete-hint">' + (allDone ? '모두 해냈어요! 도장을 눌러 축하를 받아요.' : '모든 활동을 마치면 도장을 받을 수 있어요.') + '</p>';
-  }
-
-  function updateStudyProgress(song) {
-    var r = getRoute();
-    if (r.view !== 'song' || r.tab !== 'study' || r.song.id !== song.id) return;
-    var st = state.songs[song.id];
-    var card = $('completeCard');
-    if (card) card.innerHTML = completeCardInner(song);
-    if (isComplete(song) && !st.done) {
-      st.done = true;
-      save();
-      if (card) card.innerHTML = completeCardInner(song);
-      var pill = $('barDone');
-      if (pill) pill.hidden = false;
-      showCelebration(song);
-    }
-  }
-
   function renderSpellCard(song) {
     var el = $('spellCard');
     if (el) el.innerHTML = spellCardInner(song);
@@ -1258,45 +1161,6 @@
   function renderGreet(song) {
     var el = $('greetCard');
     if (el) el.innerHTML = quizGreetInner(song);
-  }
-
-  function showCelebration(song) {
-    var modal = $('modal');
-    var colors = ['#176951', '#A6E9CB', '#F28C28', '#FFD166', '#4CC9F0', '#F0603A', '#7BDFB5'];
-    var pieces = '';
-    for (var i = 0; i < 44; i++) {
-      var left = (Math.random() * 100).toFixed(1);
-      var delay = (Math.random() * 0.9).toFixed(2);
-      var dur = (2.2 + Math.random() * 1.8).toFixed(2);
-      var col = colors[i % colors.length];
-      var size = 8 + Math.round(Math.random() * 8);
-      var rot = Math.round(Math.random() * 360);
-      var round = i % 3 === 0 ? '50%' : '3px';
-      pieces += '<i style="left:' + left + '%;--d:' + delay + 's;--dur:' + dur + 's;background:' + col + ';width:' + size + 'px;height:' + size + 'px;border-radius:' + round + ';--r:' + rot + 'deg"></i>';
-    }
-    modal.innerHTML = '' +
-      '<div class="confetti" aria-hidden="true">' + pieces + '</div>' +
-      '<div class="stamp-modal" role="dialog" aria-modal="true" aria-label="참 잘했어요">' +
-        '<div class="stamp-seal"><span>참<br>잘했어요!</span><small>GREAT JOB!</small></div>' +
-        '<h2>' + esc(song.title) + ' 완료!</h2>' +
-        '<p>노래도 듣고, 말하고, 써 보았어요.<br>정말 멋져요!</p>' +
-        '<div class="stamp-actions">' +
-          '<button type="button" class="btn primary" data-action="close-modal">좋아요!</button>' +
-          '<a class="btn ghost" href="#/" data-action="close-modal">홈에 도장 남기기</a>' +
-        '</div>' +
-      '</div>';
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    var btn = modal.querySelector('button[data-action="close-modal"]');
-    if (btn) btn.focus();
-  }
-
-  function hideModal() {
-    var m = $('modal');
-    if (!m) return;
-    m.hidden = true;
-    m.innerHTML = '';
-    document.body.classList.remove('modal-open');
   }
 
   /* ---------------- trace canvas ---------------- */
@@ -1422,7 +1286,6 @@
   function render() {
     var r = getRoute();
     currentRoute = r;
-    hideModal();
     stopSentenceAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
 
@@ -1556,7 +1419,6 @@
         });
         var cnt = document.querySelector('[data-say-count="' + qi + '"]');
         if (cnt) cnt.textContent = st.say[qi] + '/3';
-        updateStudyProgress(song);
         break;
       }
       case 'greet': {
@@ -1616,7 +1478,6 @@
         spellCur = null;
         save();
         renderSpellCard(song);
-        updateStudyProgress(song);
         break;
       }
       case 'an': {
@@ -1629,7 +1490,6 @@
         st.an = [];
         save();
         renderAnCard(song);
-        updateStudyProgress(song);
         break;
       }
       case 'choice': {
@@ -1689,24 +1549,6 @@
         refreshCard(song, rsCard);
         break;
       }
-      case 'stamp': {
-        if (!song) break;
-        if (!isComplete(song) && !st.done) break;
-        if (!st.done) {
-          st.done = true;
-          save();
-          var card = $('completeCard');
-          if (card) card.innerHTML = completeCardInner(song);
-          var pill = $('barDone');
-          if (pill) pill.hidden = false;
-        }
-        showCelebration(song);
-        break;
-      }
-      case 'close-modal': {
-        hideModal();
-        break;
-      }
       default:
         break;
     }
@@ -1723,7 +1565,6 @@
       st.greet[qi] = true;
       save();
       renderGreet(song);
-      updateStudyProgress(song);
     } else {
       if (block) {
         var btn = block.querySelector('.opt-btn[data-o="' + oi + '"]');
@@ -1745,7 +1586,6 @@
       if (placed.length >= o.answer.length) st.order = true;
       save();
       renderOrder(song);
-      updateStudyProgress(song);
     } else {
       var btn = document.querySelector('.order-card[data-i="' + i + '"]');
       shakeEl(btn);
@@ -1776,7 +1616,6 @@
         if (st.spell.indexOf(word.id) < 0) st.spell.push(word.id);
         save();
         renderSpellCard(song);
-        updateStudyProgress(song);
       } else {
         spellCur.phase = 'wrong';
         renderSpellCard(song);
@@ -1816,7 +1655,6 @@
       st.an.push(curLetter);
       save();
       renderAnCard(song);
-      updateStudyProgress(song);
     } else {
       var card = $('anCard');
       shakeEl(card);
@@ -1947,16 +1785,6 @@
       if (fb) fb.textContent = '다른 낱말이에요. ' + card.target + ' 를 찾아보세요!';
     }
   }
-
-  /* ---------------- modal / ESC ---------------- */
-
-  var modalEl = $('modal');
-  modalEl.addEventListener('click', function (e) {
-    if (e.target === modalEl) hideModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modalEl.hidden) hideModal();
-  });
 
   /* ---------------- start ---------------- */
 

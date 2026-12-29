@@ -7,7 +7,7 @@ Jazz Chants Book 1 교재(`JazzChants_Book1_Mint`, 87 slides)의 **전체 20곡(
 - 라이브: https://wedidit07.github.io/jazz-chants/
 - 구성: `index.html`, `css/style.css`, `js/data.js`(20곡 데이터), `js/app.js`
 - 음원: `assets/audio/<곡 id>.mp3` (원본 MP3 20곡) + `assets/audio/sent_<곡 id>_<n>.mp3` (Today's Sentences 57개, `edge-tts en-US-JennyNeural`, rate -8%)
-- 삽화·아이콘: `assets/img/look-<곡 id>.webp` (750×1000), `chip-<곡 id>-<n>.webp`, `sort-snow-is-hot-<n>.webp` (원본 PPTX에서 추출·경량화)
+- 삽화·아이콘: `assets/img/look-<곡 id>.webp` (750×1000, 홈 카드 썸네일), `chip-<곡 id>-<n>.webp`, `sort-snow-is-hot-<n>.webp` (원본 PPTX에서 추출·경량화)
 - 폰트: `assets/fonts/Pretendard-*.woff2`
 
 ## 수록 곡 (20곡 — Book 1 원본 번호 순; 원본에 18번은 없음)
@@ -35,4 +35,7 @@ Jazz Chants Book 1 교재(`JazzChants_Book1_Mint`, 87 slides)의 **전체 20곡(
 | 20 | CHANT | Mama! Mama! My Socks Don't Match! | p.76–79 | `mama-mama-my-socks-dont-match.mp3` |
 | 21 | SONG | The Horse March | p.80–83 | `the-horse-march.mp3` |
 
-진도(별·퀴즈·완료 도장)는 브라우저 `localStorage`(`jazzChantsBook1.v1`)에 저장됩니다.
+진도(별·퀴즈·활동 상태)는 브라우저 `localStorage`(`jazzChantsBook1.v1`)에 저장됩니다.
+
+- `Let's Sing!` 탭은 플레이어·낱말칩·가사만 있는 1열 집중 레이아웃(`.sing-main`, 최대 1080px 중앙 배치)입니다. 홈 카드 썸네일은 그대로 유지합니다.
+- 완료 도장(진도 카드·스탬프·축하 모달·학습 완료 체크리스트)은 없습니다.
