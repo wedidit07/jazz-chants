@@ -29,6 +29,8 @@
   --red: #E4572E;
   --shadow: 0 10px 30px rgba(23, 105, 81, .10), 0 2px 6px rgba(23, 105, 81, .06);
   --radius: 26px;
+  --wrap: 1720px;                      /* 콘텐츠 최대 폭 (와이드 화면에서 꽉 차게) */
+  --gutter: clamp(20px, 2.4vw, 44px);  /* 좌우 여백 */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,7 +60,7 @@ svg { flex: none; }
 
 /* ---------- 공통 ---------- */
 
-.page { max-width: 1080px; margin: 0 auto; padding: 22px 20px 40px; }
+.page { max-width: var(--wrap); margin: 0 auto; padding: 22px var(--gutter) 40px; }
 
 .card {
   background: #fff;
@@ -119,9 +121,9 @@ svg { flex: none; }
   border-bottom: 1px solid #DDF1E7;
 }
 .hero-in {
-  max-width: 1040px;
+  max-width: var(--wrap);
   margin: 0 auto;
-  padding: 30px 20px 24px;
+  padding: 30px var(--gutter) 24px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -145,7 +147,7 @@ svg { flex: none; }
 }
 .hero-text p { margin: 6px 0 0; font-size: clamp(16px, 2.2vw, 21px); color: var(--muted); font-weight: 600; }
 
-.home-main { max-width: 1040px; padding-top: 28px; }
+.home-main { max-width: var(--wrap); padding-top: 28px; }
 .song-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
 .song-card {
@@ -222,7 +224,7 @@ svg { flex: none; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #DFF2E9;
 }
-.songbar-in { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px 20px 4px; }
+.songbar-in { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px var(--gutter) 4px; }
 .round-btn {
   width: 48px;
   height: 48px;
@@ -262,7 +264,7 @@ svg { flex: none; }
 .done-pill svg { width: 18px; height: 18px; }
 .done-pill.inline { font-size: 15px; }
 
-.tabs { max-width: 1080px; margin: 0 auto; padding: 4px 20px 10px; display: flex; gap: 8px; }
+.tabs { max-width: var(--wrap); margin: 0 auto; padding: 4px var(--gutter) 10px; display: flex; gap: 8px; }
 .tab {
   flex: 1;
   display: flex;
@@ -694,8 +696,8 @@ svg { flex: none; }
 .ex-letters b { background: #fff; border-radius: 8px; padding: 2px 8px; border: 2px solid var(--line); font-weight: 800; }
 .ex-word { font-weight: 800; color: var(--muted); font-size: 18px; }
 .spell-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 4px 0; }
-.spell-pic { width: 100%; height: clamp(150px, 30vw, 190px); display: grid; place-items: center; background: #fff; border-radius: 18px; border: 2px solid #E3F4EC; }
-.spell-pic img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.spell-pic { width: 100%; height: clamp(150px, 30vw, 190px); display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; border-radius: 18px; border: 2px solid #E3F4EC; }
+.spell-pic img { max-height: 100%; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 .slots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
 .slot {
   width: 48px;
@@ -798,7 +800,7 @@ svg { flex: none; }
 .complete-hint { margin: 10px 0 0; text-align: center; color: var(--muted); font-size: 15px; font-weight: 600; }
 
 /* 이전/다음 곡 */
-.pager { max-width: 1080px; margin: 0 auto; padding: 0 20px 46px; display: flex; justify-content: space-between; gap: 12px; }
+.pager { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter) 46px; display: flex; justify-content: space-between; gap: 12px; }
 .pager-btn {
   display: inline-flex;
   align-items: center;
@@ -977,6 +979,154 @@ body.modal-open { overflow: hidden; }
   .stamp-seal span { font-size: 35px; }
   .stamp-modal h2 { font-size: 25px; }
   .checklist li { font-size: 16px; padding: 9px 12px; }
+}
+
+/* ---------- 와이드 화면 (노트북·데스크톱 1200px+) ---------- */
+
+@media (min-width: 1200px) {
+  /* 홈 */
+  .hero-in { padding: 30px var(--gutter) 24px; gap: 22px; }
+  .hero-icon { width: 92px; height: 92px; border-radius: 26px; padding: 8px; }
+  .hero-text h1 { font-size: clamp(40px, 3vw, 58px); }
+  .hero-text p { margin-top: 8px; font-size: clamp(19px, 1.45vw, 28px); }
+
+  .home-main { padding-top: 24px; }
+  .song-grid { gap: clamp(24px, 2vw, 36px); }
+  .song-card { border-radius: 32px; }
+  .song-card-art { height: clamp(320px, 24vw, 470px); padding: clamp(14px, 1.2vw, 24px); }
+  .stamp-mini { width: 96px; height: 96px; font-size: 16px; top: 18px; right: 18px; }
+  .song-card-body { padding: clamp(18px, 1.5vw, 28px) clamp(24px, 2.2vw, 40px) clamp(20px, 1.6vw, 30px); gap: 10px; }
+  .badge { font-size: clamp(14px, .95vw, 18px); padding: 6px 15px; }
+  .song-card-body h2 { font-size: clamp(32px, 2.5vw, 48px); }
+  .song-topic { font-size: clamp(18px, 1.2vw, 24px); }
+  .song-card-foot { font-size: clamp(19px, 1.3vw, 25px); padding-top: 8px; }
+  .status svg { width: 28px; height: 28px; }
+  .go { width: 58px; height: 58px; }
+  .go svg { width: 28px; height: 28px; }
+  .home-foot { font-size: clamp(14px, .95vw, 18px); margin-top: 26px; }
+
+  /* 곡 상단 바 */
+  .round-btn { width: 54px; height: 54px; }
+  .round-btn svg { width: 30px; height: 30px; }
+  .songbar-title h1 { font-size: clamp(26px, 1.8vw, 34px); }
+  .songbar .badge { font-size: 15px; padding: 5px 14px; }
+  .done-pill { font-size: 17px; padding: 7px 16px; }
+  .tab { min-height: 56px; font-size: clamp(17px, 1.3vw, 23px); border-radius: 18px; }
+  .pager-btn { min-height: 66px; padding: 10px 22px; font-size: 19px; border-radius: 20px; }
+  .pager-btn small { font-size: 14px; }
+
+  /* 공통 카드 · Let's Sing! */
+  .page.sing-page, .page.study-page { padding-top: 26px; }
+  .card { padding: 26px 28px; border-radius: 30px; }
+  .hint { font-size: 17px; }
+  .sing-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr); gap: clamp(24px, 2vw, 36px); }
+  .look-card { position: sticky; top: 142px; }
+  .sec-label { font-size: 20px; margin-bottom: 12px; }
+  .sec-label svg { width: 26px; height: 26px; }
+  .look-img { max-height: calc(100vh - 285px); border-radius: 20px; }
+  .look-cap { margin-top: 14px; font-size: 18px; }
+
+  .player-card { padding: 26px 30px; }
+  .player-top { gap: 20px; }
+  .play-btn { width: 92px; height: 92px; }
+  .play-btn svg { width: 44px; height: 44px; }
+  .player-meta strong { font-size: clamp(24px, 1.8vw, 34px); }
+  .player-meta span { font-size: 17px; }
+  .player-time { font-size: 24px; }
+  .seek { height: 48px; margin-top: 10px; }
+  .ctl-label { font-size: 17px; }
+  .seg-btn { min-height: 54px; padding: 8px 20px; font-size: 20px; }
+  .loop-btn { min-height: 54px; padding: 8px 20px; font-size: 19px; }
+  .loop-btn svg { width: 24px; height: 24px; }
+
+  .words-row { gap: 16px; margin-top: 18px; }
+  .word-chip { min-height: 80px; gap: 14px; padding: 10px 16px; border-radius: 22px; font-size: clamp(18px, 1.35vw, 25px); }
+  .word-chip-img { width: 58px; height: 58px; border-radius: 14px; }
+
+  .lyrics-card { margin-top: 18px; padding: 26px 30px 22px; }
+  .lyrics-head h2 { font-size: 26px; }
+  .lyrics { gap: 3px; }
+  .lyrics li.gap { margin-bottom: 16px; }
+  .lyric-line { font-size: clamp(22px, 1.55vw, 30px); line-height: 1.4; padding: 7px 16px; min-height: 52px; }
+  .lyrics li.echo .lyric-line { font-size: clamp(24px, 1.75vw, 34px); }
+  .repeat-row { margin-top: 20px; padding-top: 18px; }
+  .repeat-q { font-size: 18px; }
+  .star-btn { width: 54px; height: 54px; }
+  .sing-note { font-size: 17px; margin-top: 20px; }
+
+  /* Let's Speak & Do It! */
+  .study { max-width: none; gap: 24px; }
+  .letter-badge { width: 50px; height: 50px; font-size: 26px; border-radius: 16px; }
+  .sec-head h2 { font-size: clamp(26px, 1.9vw, 36px); }
+  .sec-head.big h2 { font-size: clamp(30px, 2.3vw, 44px); }
+  .pill { font-size: 17px; padding: 7px 16px; }
+  .letter-mini { width: 28px; height: 28px; font-size: 16px; }
+
+  .speech-bar { padding: 12px 18px; gap: 14px; margin-bottom: 18px; }
+  .speech-hint { font-size: 17px; }
+  .say-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .say-list .say-row:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .say-row { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding: 20px 24px; border-radius: 24px; }
+  .say-text { font-size: clamp(30px, 2.3vw, 44px); }
+  .listen-btn { min-height: 58px; padding: 10px 22px; font-size: 21px; }
+  .listen-btn svg { width: 28px; height: 28px; }
+  .say-count { font-size: 18px; }
+
+  .grammar { padding: 20px 24px; border-radius: 22px; }
+  .grammar-title { font-size: clamp(21px, 1.5vw, 28px); }
+  .grammar ul { flex-direction: row; flex-wrap: wrap; gap: 12px 32px; }
+  .grammar li { flex: 1 1 340px; font-size: clamp(19px, 1.35vw, 25px); }
+
+  .doit-grid { gap: 24px; }
+  .doit-card { padding: 24px 28px; }
+  .doit-head h3 { font-size: clamp(22px, 1.6vw, 30px); }
+  .progress-pill { font-size: 18px; padding: 5px 16px; }
+  .q-title { font-size: clamp(20px, 1.4vw, 26px); }
+  .q-num { font-size: 16px; padding: 2px 10px; }
+  .opt-btn { min-height: 56px; padding: 10px 22px; font-size: 21px; border-radius: 16px; }
+  .q-feedback { font-size: 17px; }
+
+  .order-slot { min-height: 64px; padding: 8px 16px; font-size: 21px; border-radius: 16px; }
+  .slot-num { width: 34px; height: 34px; font-size: 16px; }
+  .order-card { min-height: 58px; padding: 10px 20px; font-size: 20px; border-radius: 16px; }
+
+  .trace-word-btn { min-height: 54px; padding: 10px 20px; font-size: 20px; }
+  .canvas-wrap { height: clamp(320px, 24vw, 460px); }
+  .swatch { width: 54px; height: 54px; }
+  .tool-btn { min-height: 54px; padding: 10px 20px; font-size: 18px; }
+  .tool-btn svg { width: 24px; height: 24px; }
+
+  .spell-example { padding: 10px 16px; gap: 14px; margin: 12px 0 18px; }
+  .spell-example img { width: 62px; height: 62px; }
+  .ex-letters { font-size: 26px; }
+  .ex-word { font-size: 20px; }
+  .spell-pic { height: clamp(190px, 14vw, 260px); }
+  .slot { width: 60px; height: 68px; font-size: 36px; border-radius: 14px; }
+  .slots { gap: 10px; }
+  .letter-btn { width: 68px; height: 68px; font-size: 32px; border-radius: 18px; }
+  .bank { gap: 12px; }
+  .feedback { font-size: 19px; }
+  .feedback.ok { font-size: 21px; }
+  .an-prompt { padding: 18px 36px; gap: 18px; border-radius: 22px; }
+  .an-blank { font-size: 40px; }
+  .an-letter { font-size: 72px; }
+  .an-btn { min-width: 136px; min-height: 74px; font-size: 34px; border-radius: 20px; }
+  .an-card .an-stage { flex: 1; justify-content: center; padding-bottom: 18px; }
+  .all-done p { font-size: 24px; }
+
+  /* 학습 완료 */
+  .complete-card { padding: 26px 30px; }
+  .complete-head h3 { font-size: 26px; }
+  .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .checklist li { font-size: 20px; padding: 12px 18px; border-radius: 16px; }
+  .checklist .tick { width: 32px; height: 32px; }
+  .stamp-btn { display: block; max-width: 620px; margin: 0 auto; min-height: 68px; font-size: 24px; }
+  .complete-hint { font-size: 17px; }
+}
+
+/* 1200~1359px: 문장 카드는 1열로 (굵은 큰 글씨 + 버튼이 한 줄에 들어가도록) */
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .say-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
