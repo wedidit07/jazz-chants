@@ -17,7 +17,7 @@
 :root {
   --teal: #176951;
   --teal-dark: #0B4A3A;
-  --navy: #084838;
+  --navy: #162A4A;                       /* 제목 색: 초록 원톤에서 딥 네이비로 */
   --ink: #17332C;
   --mint: #A6E9CB;
   --mint-soft: #EAF8F2;
@@ -27,6 +27,28 @@
   --orange: #F28C28;
   --gold: #F6A623;
   --red: #E4572E;
+  /* 곡별 포인트 색: SONG 01 = 웜 오렌지/코랄, CHANT 02 = 비비드 블루 */
+  --song-orange: #E86428;
+  --song-orange-dark: #C24C15;
+  --song-orange-soft: #FFF1E7;
+  --song-orange-line: #F8D5C0;
+  --song-orange-wash: #FFF6EF;
+  --song-blue: #2563EB;
+  --song-blue-dark: #1A4BC4;
+  --song-blue-soft: #EAF1FF;
+  --song-blue-line: #CDDDFB;
+  --song-blue-wash: #F2F7FF;
+  /* 활동 탭 버튼 색: Let's Sing! = 딥 틸/에메랄드, Let's Speak & Do It! = 인디고 */
+  --tab-sing: #147A63;
+  --tab-sing-dark: #0B5544;
+  --tab-sing-soft: #E8F7F2;
+  --tab-sing-edge: #A8DCCF;
+  --tab-sing-glow: rgba(20, 122, 99, .26);
+  --tab-study: #5B4BDB;
+  --tab-study-dark: #3B2CBA;
+  --tab-study-soft: #EEECFD;
+  --tab-study-edge: #C7BFF5;
+  --tab-study-glow: rgba(91, 75, 219, .26);
   --shadow: 0 10px 30px rgba(23, 105, 81, .10), 0 2px 6px rgba(23, 105, 81, .06);
   --radius: 26px;
   --wrap: 1720px;                      /* 콘텐츠 최대 폭 (와이드 화면에서 꽉 차게) */
@@ -83,6 +105,8 @@ svg { flex: none; }
   border-radius: 999px;
   white-space: nowrap;
 }
+.badge--ernie { background: var(--song-orange); box-shadow: 0 4px 12px rgba(232, 100, 40, .28); }
+.badge--give-me-a-c { background: var(--song-blue); box-shadow: 0 4px 12px rgba(37, 99, 235, .28); }
 
 .hint { margin: 2px 0 0; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.45; }
 
@@ -151,16 +175,46 @@ svg { flex: none; }
 .song-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
 .song-card {
+  --accent: var(--teal);
+  --accent-dark: var(--teal-dark);
+  --accent-soft: var(--mint-soft);
+  --accent-line: #DDF2E8;
+  --accent-wash: #F6FCF9;
+  --accent-glow: rgba(23, 105, 81, .16);
   display: flex;
   flex-direction: column;
   background: #fff;
-  border: 2px solid var(--mint-soft);
+  border: 2px solid var(--accent-line);
   border-radius: 28px;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: transform .18s, box-shadow .18s, border-color .18s;
 }
-.song-card:hover { transform: translateY(-4px); border-color: var(--mint); box-shadow: 0 18px 40px rgba(23, 105, 81, .16); }
+.song-card--ernie {
+  --accent: var(--song-orange);
+  --accent-dark: var(--song-orange-dark);
+  --accent-soft: var(--song-orange-soft);
+  --accent-line: var(--song-orange-line);
+  --accent-wash: var(--song-orange-wash);
+  --accent-glow: rgba(232, 100, 40, .18);
+}
+.song-card--give-me-a-c {
+  --accent: var(--song-blue);
+  --accent-dark: var(--song-blue-dark);
+  --accent-soft: var(--song-blue-soft);
+  --accent-line: var(--song-blue-line);
+  --accent-wash: var(--song-blue-wash);
+  --accent-glow: rgba(37, 99, 235, .18);
+}
+.song-card::before {
+  content: "";
+  display: block;
+  flex: none;
+  height: 8px;
+  background: var(--accent);
+}
+.song-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px var(--accent-glow); }
+.song-card:hover .go { background: var(--accent); color: #fff; }
 .song-card:active { transform: scale(.99); }
 .song-card-art {
   position: relative;
@@ -169,8 +223,8 @@ svg { flex: none; }
   justify-content: center;
   height: 310px;
   padding: 12px;
-  background: linear-gradient(180deg, #F6FCF9, #fff);
-  border-bottom: 1px solid #E3F4EC;
+  background: linear-gradient(180deg, var(--accent-wash), #fff);
+  border-bottom: 1px solid var(--accent-line);
 }
 .song-card-art img { max-height: 100%; width: auto; object-fit: contain; border-radius: 12px; }
 .stamp-mini {
@@ -203,13 +257,13 @@ svg { flex: none; }
   align-items: center;
   justify-content: space-between;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent-dark);
   font-size: 18px;
 }
 .status { display: inline-flex; align-items: center; gap: 6px; }
-.status.ok { color: #D9630E; }
+.status.ok { color: var(--accent-dark); }
 .status svg { width: 22px; height: 22px; }
-.go { width: 46px; height: 46px; border-radius: 50%; background: var(--mint-soft); display: grid; place-items: center; color: var(--teal); }
+.go { width: 46px; height: 46px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); transition: background .15s, color .15s; }
 .go svg { width: 22px; height: 22px; }
 .home-foot { text-align: center; color: #8AA59C; font-size: 14px; margin: 30px 0 0; }
 
@@ -224,6 +278,8 @@ svg { flex: none; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #DFF2E9;
 }
+.songbar--ernie { border-bottom-color: var(--song-orange-line); }
+.songbar--give-me-a-c { border-bottom-color: var(--song-blue-line); }
 .songbar-in { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 10px var(--gutter) 4px; }
 .round-btn {
   width: 48px;
@@ -264,26 +320,50 @@ svg { flex: none; }
 .done-pill svg { width: 18px; height: 18px; }
 .done-pill.inline { font-size: 15px; }
 
-.tabs { max-width: var(--wrap); margin: 0 auto; padding: 4px var(--gutter) 10px; display: flex; gap: 8px; }
+.tabs { max-width: var(--wrap); margin: 0 auto; padding: 8px var(--gutter) 14px; display: flex; gap: 14px; }
 .tab {
+  --tab-c: var(--tab-sing);
+  --tab-c-dark: var(--tab-sing-dark);
+  --tab-c-soft: var(--tab-sing-soft);
+  --tab-c-edge: var(--tab-sing-edge);
+  --tab-c-glow: var(--tab-sing-glow);
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 8px 10px;
-  border-radius: 16px;
-  border: 2px solid transparent;
-  background: var(--mint-pale);
-  font-weight: 700;
-  font-size: clamp(15px, 2.3vw, 19px);
-  color: var(--muted);
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: 2px solid var(--tab-c);
+  background: var(--tab-c-soft);
+  font-weight: 800;
+  font-size: clamp(17px, 2.4vw, 26px);
+  line-height: 1.1;
+  color: var(--tab-c-dark);
   text-align: center;
   letter-spacing: -.01em;
-  transition: background .15s, color .15s, border-color .15s;
+  white-space: nowrap;
+  box-shadow: 0 5px 0 var(--tab-c-edge);
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s, transform .12s;
 }
-.tab.active { background: var(--teal); color: #fff; box-shadow: 0 6px 16px rgba(23, 105, 81, .25); }
-.tab:not(.active):hover { border-color: var(--mint); color: var(--teal); }
+.tab svg { width: 1.05em; height: 1.05em; flex: none; }
+.tab--study {
+  --tab-c: var(--tab-study);
+  --tab-c-dark: var(--tab-study-dark);
+  --tab-c-soft: var(--tab-study-soft);
+  --tab-c-edge: var(--tab-study-edge);
+  --tab-c-glow: var(--tab-study-glow);
+}
+.tab:not(.active):hover { transform: translateY(-1px); box-shadow: 0 7px 0 var(--tab-c-edge); }
+.tab:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tab-c-edge); }
+.tab.active {
+  background: var(--tab-c);
+  border-color: var(--tab-c-dark);
+  color: #fff;
+  box-shadow: 0 6px 0 var(--tab-c-dark), 0 12px 24px var(--tab-c-glow);
+}
+.tab.active:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--tab-c-dark), 0 8px 16px var(--tab-c-glow); }
 
 /* ---------- Let's Sing! ---------- */
 
@@ -539,6 +619,13 @@ svg { flex: none; }
 .listen-btn svg { width: 24px; height: 24px; }
 .listen-btn:hover { background: var(--mint-soft); }
 .listen-btn:active { transform: scale(.96); }
+.listen-btn.playing { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+.listen-btn.playing:hover { background: var(--teal); }
+.listen-btn.playing svg { animation: soundPulse .7s ease-in-out infinite alternate; }
+.listen-btn .playing-label { display: none; }
+.listen-btn.playing .idle-label { display: none; }
+.listen-btn.playing .playing-label { display: inline; }
+@keyframes soundPulse { from { transform: scale(1); opacity: 1; } to { transform: scale(1.2); opacity: .7; } }
 .say-stars { display: flex; gap: 2px; margin-left: auto; }
 .say-count { font-weight: 700; color: var(--muted); font-size: 16px; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -913,7 +1000,7 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (min-width: 901px) {
-  .look-card { position: sticky; top: 132px; }
+  .look-card { position: sticky; top: 165px; }
 }
 
 @media (max-width: 900px) {
@@ -936,8 +1023,9 @@ body.modal-open { overflow: hidden; }
   .doit-card { padding: 18px 16px; }
   .complete-card { padding: 18px 16px; }
   .songbar-in { padding: 8px 14px 2px; gap: 10px; }
-  .tabs { padding: 2px 14px 8px; gap: 6px; }
-  .tab { min-height: 48px; border-radius: 14px; padding: 6px 6px; }
+  .tabs { padding: 4px 14px 10px; gap: 8px; }
+  .tab { flex: 1 1 auto; min-height: 60px; border-radius: 16px; padding: 8px 10px; gap: 6px; font-size: 16px; }
+  .tab svg { width: 1em; height: 1em; }
   .player-card { padding: 16px 16px; }
   .play-btn { width: 68px; height: 68px; }
   .play-btn svg { width: 32px; height: 32px; }
@@ -954,6 +1042,9 @@ body.modal-open { overflow: hidden; }
   .say-row { padding: 14px 14px; }
   .say-actions { gap: 8px; }
   .listen-btn { padding: 8px 12px; font-size: 18px; }
+  /* 좁은 화면: 재생 중에도 버튼 너비가 커지지 않도록 글자는 '듣기' 그대로(색·아이콘으로 표시) */
+  .listen-btn.playing .idle-label { display: inline; }
+  .listen-btn.playing .playing-label { display: none; }
   .say-stars .star-btn { width: 48px; height: 48px; padding: 6px; }
   .speech-bar { padding: 10px 12px; }
   .speech-hint { flex-basis: 100%; }
@@ -979,6 +1070,16 @@ body.modal-open { overflow: hidden; }
   .stamp-seal span { font-size: 35px; }
   .stamp-modal h2 { font-size: 25px; }
   .checklist li { font-size: 16px; padding: 9px 12px; }
+}
+
+/* 넉넉한 모바일 폭(440~560px): 두 탭을 같은 너비로 */
+@media (min-width: 440px) and (max-width: 560px) {
+  .tab { flex: 1; }
+}
+
+/* 아주 좁은 화면(360px 미만)에서도 한 줄 유지 */
+@media (max-width: 359px) {
+  .tab { font-size: 14px; padding: 8px 6px; gap: 4px; }
 }
 
 /* ---------- 와이드 화면 (노트북·데스크톱 1200px+) ---------- */
@@ -1011,7 +1112,19 @@ body.modal-open { overflow: hidden; }
   .songbar-title h1 { font-size: clamp(26px, 1.8vw, 34px); }
   .songbar .badge { font-size: 15px; padding: 5px 14px; }
   .done-pill { font-size: 17px; padding: 7px 16px; }
-  .tab { min-height: 56px; font-size: clamp(17px, 1.3vw, 23px); border-radius: 18px; }
+  .tabs { padding: 8px var(--gutter) 16px; gap: 16px; }
+  .tab {
+    min-height: 84px;
+    padding: 12px 28px;
+    gap: 14px;
+    font-size: clamp(24px, 2.4vw, 40px);
+    border-radius: 18px;
+    box-shadow: 0 6px 0 var(--tab-c-edge);
+  }
+  .tab svg { width: 1.08em; height: 1.08em; }
+  .tab:not(.active):hover { box-shadow: 0 8px 0 var(--tab-c-edge); }
+  .tab.active { box-shadow: 0 8px 0 var(--tab-c-dark), 0 16px 28px var(--tab-c-glow); }
+  .tab.active:active { box-shadow: 0 3px 0 var(--tab-c-dark), 0 8px 16px var(--tab-c-glow); }
   .pager-btn { min-height: 66px; padding: 10px 22px; font-size: 19px; border-radius: 20px; }
   .pager-btn small { font-size: 14px; }
 
@@ -1020,10 +1133,10 @@ body.modal-open { overflow: hidden; }
   .card { padding: 26px 28px; border-radius: 30px; }
   .hint { font-size: 17px; }
   .sing-grid { grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr); gap: clamp(24px, 2vw, 36px); }
-  .look-card { position: sticky; top: 142px; }
+  .look-card { position: sticky; top: 193px; }
   .sec-label { font-size: 20px; margin-bottom: 12px; }
   .sec-label svg { width: 26px; height: 26px; }
-  .look-img { max-height: calc(100vh - 285px); border-radius: 20px; }
+  .look-img { max-height: calc(100vh - 335px); border-radius: 20px; }
   .look-cap { margin-top: 14px; font-size: 18px; }
 
   .player-card { padding: 26px 30px; }

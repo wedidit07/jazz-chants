@@ -46,6 +46,11 @@ window.JAZZ_DATA = {
         { text: "Goodbye, goodbye, goodbye." }
       ],
       sentences: ["Hello!", "Good morning!", "Goodbye!"],
+      sentenceAudio: [
+        "assets/audio/sent_ernie_1.mp3",
+        "assets/audio/sent_ernie_2.mp3",
+        "assets/audio/sent_ernie_3.mp3"
+      ],
       grammar: {
         title: "인사 표현",
         lines: [
@@ -108,6 +113,11 @@ window.JAZZ_DATA = {
         { text: "I didn't know that." }
       ],
       sentences: ["Give me a B.", "Give me an A.", "What does it spell?"],
+      sentenceAudio: [
+        "assets/audio/sent_give_me_a_c_1.mp3",
+        "assets/audio/sent_give_me_a_c_2.mp3",
+        "assets/audio/sent_give_me_a_c_3.mp3"
+      ],
       grammar: {
         title: "a 와 an",
         lines: [

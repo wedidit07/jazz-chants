@@ -16,6 +16,8 @@
     eraser: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 19.5l-4.6-4.6a1.5 1.5 0 0 1 0-2.12l7.35-7.35a1.5 1.5 0 0 1 2.12 0l5.3 5.3a1.5 1.5 0 0 1 0 2.12l-6.65 6.65z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.6 8.9l5.6 5.6M6.5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     clear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.8h4V7M7.2 7l1 12.2h7.6l1-12.2M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    music: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 17.6V5.6l9-1.9v11.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 5.6l9-1.9v3.2l-9 1.9z" fill="currentColor"/><circle cx="6.6" cy="17.8" r="3" fill="currentColor"/><circle cx="15.6" cy="15.7" r="3" fill="currentColor"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4M8.6 20.8h6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
     eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'
   };
 
@@ -264,7 +266,7 @@
     }
   }
 
-  function speak(text) {
+  function speakBySynthesis(text) {
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
       toast('이 기기에서는 듣기 기능을 지원하지 않아요.');
       return;
@@ -284,6 +286,63 @@
     } catch (err) {
       toast('듣기를 재생하지 못했어요.');
     }
+  }
+
+  /* 문장 듣기: 내장 MP3를 먼저 재생하고, MP3를 불러오지 못할 때만 기기 음성(speechSynthesis)으로 넘어간다. */
+  var sentenceAudio = null;
+  var sentenceBtn = null;
+  var sentencePlayId = 0;
+
+  function stopSentenceAudio() {
+    if (sentenceAudio) {
+      sentenceAudio.onended = null;
+      sentenceAudio.onerror = null;
+      try { sentenceAudio.pause(); } catch (err) { /* ignore */ }
+      sentenceAudio = null;
+    }
+    if (sentenceBtn) {
+      sentenceBtn.classList.remove('playing');
+      sentenceBtn.removeAttribute('aria-pressed');
+      sentenceBtn = null;
+    }
+  }
+
+  function speakSentence(song, si, btn) {
+    var text = song.sentences[si];
+    if (!text) return;
+    // 재생 중인 같은 버튼을 다시 누르면 멈춘다
+    if (btn && sentenceBtn === btn) { stopSentenceAudio(); return; }
+    var src = song.sentenceAudio ? song.sentenceAudio[si] : null;
+    var rate = state.sayRate === 'slow' ? 0.7 : 1.0;
+    stopSentenceAudio();
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
+    if (audio && !audio.paused) audio.pause();   // 노래가 켜져 있으면 잠깐 멈춰 문장에 집중
+    if (!src) { speakBySynthesis(text); return; }
+
+    var myId = ++sentencePlayId;
+    var a = new window.Audio(src);
+    a.preload = 'auto';
+    a.defaultPlaybackRate = rate;
+    a.playbackRate = rate;
+    sentenceAudio = a;
+    sentenceBtn = btn || null;
+    if (btn) {
+      btn.classList.add('playing');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+    var fellBack = false;
+    var fallback = function () {
+      if (fellBack || myId !== sentencePlayId) return;
+      fellBack = true;
+      stopSentenceAudio();
+      speakBySynthesis(text);
+    };
+    a.addEventListener('loadedmetadata', function () { try { a.playbackRate = rate; } catch (err) { /* ignore */ } });
+    a.addEventListener('playing', function () { try { a.playbackRate = rate; } catch (err) { /* ignore */ } });
+    a.onended = function () { if (myId === sentencePlayId) stopSentenceAudio(); };
+    a.onerror = fallback;
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(fallback);
   }
 
   var toastTimer = null;
@@ -317,13 +376,13 @@
     var cards = DATA.songs.map(function (song) {
       var st = state.songs[song.id];
       return '' +
-        '<a class="song-card' + (st.done ? ' is-done' : '') + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기">' +
+        '<a class="song-card song-card--' + esc(song.id) + (st.done ? ' is-done' : '') + '" href="#/song/' + song.id + '/sing" aria-label="' + esc(song.title) + ' 시작하기">' +
           '<div class="song-card-art">' +
             '<img src="' + song.look + '" alt="' + esc(song.lookAlt) + '" loading="lazy">' +
             (st.done ? '<span class="stamp-mini" aria-label="완료"><span>참<br>잘했어요!</span></span>' : '') +
           '</div>' +
           '<div class="song-card-body">' +
-            '<span class="badge">' + esc(song.badge) + '</span>' +
+            '<span class="badge badge--' + esc(song.id) + '">' + esc(song.badge) + '</span>' +
             '<h2>' + esc(song.title) + '</h2>' +
             '<p class="song-topic">' + esc(song.topic) + '</p>' +
             '<div class="song-card-foot">' +
@@ -367,18 +426,18 @@
       '</nav>';
 
     return '' +
-      '<header class="songbar">' +
+      '<header class="songbar songbar--' + esc(song.id) + '">' +
         '<div class="songbar-in">' +
           '<a class="round-btn back" href="#/" aria-label="홈으로">' + ICON.back + '</a>' +
           '<div class="songbar-title">' +
-            '<span class="badge">' + esc(song.badge) + '</span>' +
+            '<span class="badge badge--' + esc(song.id) + '">' + esc(song.badge) + '</span>' +
             '<h1>' + esc(song.title) + '</h1>' +
           '</div>' +
           (st.done ? '<span class="done-pill" id="barDone">' + ICON.star + ' 완료</span>' : '<span class="done-pill" id="barDone" hidden>' + ICON.star + ' 완료</span>') +
         '</div>' +
         '<nav class="tabs" role="tablist" aria-label="활동 선택">' +
-          '<a class="tab' + (tab === 'sing' ? ' active' : '') + '" role="tab" aria-selected="' + (tab === 'sing') + '" href="#/song/' + song.id + '/sing">Let\'s Sing!</a>' +
-          '<a class="tab' + (tab === 'study' ? ' active' : '') + '" role="tab" aria-selected="' + (tab === 'study') + '" href="#/song/' + song.id + '/study">Let\'s Speak &amp; Do It!</a>' +
+          '<a class="tab tab--sing' + (tab === 'sing' ? ' active' : '') + '" role="tab" aria-selected="' + (tab === 'sing') + '" href="#/song/' + song.id + '/sing">' + ICON.music + '<span>Let\'s Sing!</span></a>' +
+          '<a class="tab tab--study' + (tab === 'study' ? ' active' : '') + '" role="tab" aria-selected="' + (tab === 'study') + '" href="#/song/' + song.id + '/study">' + ICON.mic + '<span>Let\'s Speak &amp; Do It!</span></a>' +
         '</nav>' +
       '</header>' +
       (tab === 'sing' ? singView(song) : studyView(song)) +
@@ -457,7 +516,7 @@
         '<div class="say-row">' +
           '<div class="say-text">' + esc(s) + '</div>' +
           '<div class="say-actions">' +
-            '<button type="button" class="listen-btn" data-action="speak" data-i="' + i + '">' + ICON.speaker + '<span>듣기</span></button>' +
+            '<button type="button" class="listen-btn" data-action="speak" data-i="' + i + '">' + ICON.speaker + '<span class="idle-label">듣기</span><span class="playing-label">재생 중…</span></button>' +
             '<div class="say-stars" role="group" aria-label="Say It 3 Times">' +
               [0, 1, 2].map(function (j) {
                 var on = j < c;
@@ -999,6 +1058,7 @@
     var r = getRoute();
     currentRoute = r;
     hideModal();
+    stopSentenceAudio();
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
 
     if (r.view === 'home') {
@@ -1100,7 +1160,7 @@
       case 'speak': {
         if (!song) break;
         var si = Number(el.dataset.i);
-        if (song.sentences[si]) speak(song.sentences[si]);
+        if (song.sentences[si]) speakSentence(song, si, el);
         break;
       }
       case 'sayrate': {
@@ -1108,6 +1168,7 @@
         if (rr !== 'slow' && rr !== 'normal') break;
         state.sayRate = rr;
         save();
+        if (sentenceAudio) { try { sentenceAudio.playbackRate = rr === 'slow' ? 0.7 : 1.0; } catch (err) { /* ignore */ } }
         Array.prototype.forEach.call(document.querySelectorAll('.say-rate-btn'), function (b) {
           var on = b.dataset.r === rr;
           b.classList.toggle('on', on);
